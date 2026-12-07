@@ -1,5 +1,7 @@
 # Proteus table-verification artifact
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24930270.svg)](https://doi.org/10.5281/zenodo.24930270)
+
 This artifact lets a reader recompute every count, rate and interval that the
 journal paper *Detecting Principal-Conditioned Semantic Equivocation in MCP:
 Differential Projection, Local Variation Contracts, and the Timing Limits of
@@ -94,4 +96,7 @@ Some values are recorded results rather than recomputations:
 
 The records and documentation are under CC BY 4.0 and the scripts under MIT; see
 `LICENSE`. Citation metadata is in `CITATION.cff`. Please cite the version DOI
-of the release you used.
+of the release you used: v1.0.0 is
+[10.5281/zenodo.24930270](https://doi.org/10.5281/zenodo.24930270). The concept
+DOI [10.5281/zenodo.24930269](https://doi.org/10.5281/zenodo.24930269) always
+resolves to the latest version.

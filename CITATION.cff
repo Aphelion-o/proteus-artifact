@@ -5,7 +5,14 @@ title: "Proteus table-verification artifact: recorded outputs and recomputation 
 version: 1.0.0
 license: CC-BY-4.0
 repository-code: "https://github.com/Aphelion-o/proteus-artifact"
-# doi: added once Zenodo archives v1.0.0
+doi: 10.5281/zenodo.24930270
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24930269
+    description: Concept DOI, resolving to the latest version
+  - type: doi
+    value: 10.5281/zenodo.24930270
+    description: Version 1.0.0
 authors:
   - given-names: Abhay
     family-names: S
