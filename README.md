@@ -12,8 +12,8 @@ for every comparison unit, trial or placement behind the paper's tables, with
 denominators and exclusion reasons, and a script that recounts them. It does not
 contain the Proteus detector, proxy or testbed, which stay private. You can check
 every reported result. You cannot rerun the detector from this artifact: a fresh
-run needs the detector code and the unpublished testbed scenarios, which the
-authors can provide on request for review.
+run needs the detector code and the unpublished testbed scenarios, which this
+artifact does not include.
 
 ## Run it
 
