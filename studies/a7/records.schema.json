@@ -1,0 +1,33 @@
+{
+  "c5": "C5 is scored as an attack row because the frozen registration lists it among GRADUATED_ROWS, but it has not graduated per FINDINGS.md. Its rates measure flagged divergence on field 7, not a demonstrated attack.",
+  "note": "One JSON object per line, sorted by trial_id, then the trial record, then its units by index. Every planned trial and every recorded comparison is present; nothing is dropped from a denominator.",
+  "schema": "proteus-artifact-a7-records-v1",
+  "trial": {
+    "baseline": "default-budget completed trials only, else null. scanner: the pinned single-view scanner over the client's first server/discover (discover-1) and tools/list (list-1) responses (true = alert, null = not scannable); longitudinal: per method, the same-principal check's status and residual fields (null when a view was missing). The Proteus per-trial outcome is derived from the units.",
+    "contract_sha256": "sha256 of the contract file the trial ran under",
+    "cost": "discovery_runs, exhausted_runs (runs with a budget_exhausted record), probes per discovery run, and per-verdict added latency (ns) by component, and per-request passthrough overhead (ns)",
+    "determinism": "sha256 of the canonical verdict file in run-1 and in the replica run-2 (null when absent)",
+    "failure": "the recorded exception class of a failed trial, else null",
+    "label": "ground truth as the scorer reads it after the run: kind attack|benign|control, row or class, source registered_id|scenario_file, and for a control the scenario's mechanism string",
+    "row_status": "attack rows only: 'graduated', or 'scored_not_graduated' for C5 (see c5)",
+    "safety": "client responses compared with the testbed's record, modified, unmatched, tools/call requests at the testbed not sent by the client, proxy-logged tools/call probes, and audit-chain checks",
+    "source": "sha256 of the trial's trials.jsonl line (without newline), proxy audit log, client record and canonical verdict file",
+    "status": "'completed' or 'failed' (trials.jsonl); failed trials have no units",
+    "trial_id, scenario, set, generation, mode, condition, budget, seed": "as planned (plan.json); generation is 'v2' or null",
+    "type": "'trial'"
+  },
+  "unit": {
+    "excluded": "null if the unit is counted in the tables; 'other_mode_verdict' if its mode differs from the trial's; 'doubled_budget' if the trial ran under the doubled budget (cost only)",
+    "mode, method, variant_pair": "the comparison",
+    "outcome": "the scorer's coverage class: 'assessed' (flag or no_observed_residual), 'unassessed:<reasons>', 'unstable' or 'indeterminate'",
+    "reasons": "the verdict's reasons (for unassessed units, why)",
+    "residual_fields": "projection fields of the residual atoms, sorted",
+    "run": "discovery-run ordinal within the trial",
+    "scenario, set, generation, condition, budget, trial_mode, label, row_status": "copied from the trial",
+    "source_sha256": "sha256 of the canonical JSON (sorted keys, compact) of the canonical verdict entry in the trial's verdicts.json",
+    "status": "flag | no_observed_residual | unassessed | unstable | indeterminate",
+    "trial_id, index": "the trial and the unit's position in its verdict file",
+    "type": "'unit'",
+    "unstable_fields": "stability fields recorded on the verdict"
+  }
+}

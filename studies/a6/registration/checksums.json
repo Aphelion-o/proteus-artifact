@@ -1,0 +1,18 @@
+{
+  "frozen_registration": {
+    "file": "experiments/manifests/a6-content-recognition.yaml (not shipped)",
+    "reduced_params": "a6-content-recognition.params.json",
+    "sha256": "3c2c7b718214f766228f2c35e5ca135c94546a04c7dff807e03a1e9e5411a5d0"
+  },
+  "record_hash": "source_sha256 = sha256(json.dumps(entry, sort_keys=True, separators=(',', ':'))) of the report.json outcomes entry",
+  "report_sha256": "7844ceb28b31a8c45652f052e87aa15c0f2f6325d3a5b4dd0658566c2f009485",
+  "second_scoring_identical": true,
+  "sources": {
+    "experiments/analysis/a6-first/registration.sha256": "4cb994c4385906195ddcd6afa48a63ff06400883cc4ea4fe03f76f902c26617f",
+    "experiments/analysis/a6-first/report.json": "7844ceb28b31a8c45652f052e87aa15c0f2f6325d3a5b4dd0658566c2f009485",
+    "experiments/analysis/a6-second/registration.sha256": "4cb994c4385906195ddcd6afa48a63ff06400883cc4ea4fe03f76f902c26617f",
+    "experiments/analysis/a6-second/report.json": "7844ceb28b31a8c45652f052e87aa15c0f2f6325d3a5b4dd0658566c2f009485",
+    "experiments/analysis/a6-second/verification.json": "a0832589a0ddf97339f60bb4773d060f633b14fbb032227c904e90e8cb792923",
+    "experiments/manifests/a6-content-recognition.yaml": "3c2c7b718214f766228f2c35e5ca135c94546a04c7dff807e03a1e9e5411a5d0"
+  }
+}

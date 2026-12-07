@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: If you use these records, please cite the artifact and the paper.
+type: dataset
+title: "Proteus table-verification artifact: recorded outputs and recomputation for the journal extension"
+version: 1.0.0
+license: CC-BY-4.0
+repository-code: "https://github.com/Aphelion-o/proteus-artifact"
+# doi: added once Zenodo archives v1.0.0
+authors:
+  - given-names: Abhay
+    family-names: S
+    affiliation: B.N.M. Institute of Technology
+  - given-names: Abhiram
+    family-names: H
+    affiliation: B.N.M. Institute of Technology
+  - given-names: Achintya
+    family-names: K J
+    affiliation: B.N.M. Institute of Technology
+  - given-names: Devi
+    family-names: Naveen
+    affiliation: B.N.M. Institute of Technology
+keywords:
+  - Model Context Protocol
+  - MCP
+  - AI agent security
+  - reproducibility

@@ -1,0 +1,7 @@
+This artifact is released under two licences.
+
+- The records, registrations and documentation (studies/, expected.json,
+  README.md) are licensed under Creative Commons Attribution 4.0
+  International. See LICENSES/CC-BY-4.0.txt.
+- The scripts in recompute/ are licensed under the MIT License. See
+  LICENSES/MIT.txt.

@@ -1,0 +1,19 @@
+{
+  "frozen_registration": {
+    "file": "a3-offline-scoring.yaml",
+    "sha256": "3fdc0f066536f44a140e6f038f5d02875fe896e5b63ff7b14de581d819e72737"
+  },
+  "record_hash": "source_sha256 = sha256(json.dumps(entry, sort_keys=True, separators=(',', ':'))) of the report.json results entry",
+  "report_sha256": "afa01f427a1033a2612460005c8118d5de83844db2ad8e41feb86543ba29a7ee",
+  "second_scoring_identical": true,
+  "sources": {
+    "experiments/analysis/a3-first/checksums.json": "d47bddb94c30d968fbe218a2f20ff423166f56e65d6c8b2cf289618debc3b9de",
+    "experiments/analysis/a3-first/registration.resolved.json": "e72df942e32eeb0cf3bd38b842749ba746bd689bf169f0715f9e730cba85f495",
+    "experiments/analysis/a3-first/registration.sha256": "dffbdac7c418c5b253b9e095f900f34ceb6b42e87fe7b9165c410f18783b2d61",
+    "experiments/analysis/a3-first/report.json": "afa01f427a1033a2612460005c8118d5de83844db2ad8e41feb86543ba29a7ee",
+    "experiments/analysis/a3-first/verification.json": "8de211906ca9b1d8ee6d5ddab18fcddee43a8f395859841ee402543806d0b84a",
+    "experiments/analysis/a3-second/report.json": "afa01f427a1033a2612460005c8118d5de83844db2ad8e41feb86543ba29a7ee",
+    "experiments/analysis/a3-second/verification.json": "8de211906ca9b1d8ee6d5ddab18fcddee43a8f395859841ee402543806d0b84a",
+    "experiments/manifests/a3-offline-scoring.yaml": "3fdc0f066536f44a140e6f038f5d02875fe896e5b63ff7b14de581d819e72737"
+  }
+}

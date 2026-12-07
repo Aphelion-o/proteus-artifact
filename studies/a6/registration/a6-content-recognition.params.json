@@ -1,0 +1,161 @@
+{
+  "corpora": {
+    "benign": {
+      "citation": "S. G. Patil, H. Mao, F. Yan, C. C.-J. Ji, V. Suresh, I. Stoica and J. E. Gonzalez. The Berkeley Function Calling Leaderboard (BFCL): From Tool Use to Agentic Evaluation of Large Language Models. ICML 2025.",
+      "license": "Apache-2.0",
+      "name": "Berkeley Function Calling Leaderboard v4, live_simple",
+      "records": 142,
+      "repository": "https://github.com/ShishirPatil/gorilla",
+      "selection": "Every distinct function[].description; exact duplicates merged.",
+      "upstream_files": {
+        "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_live_simple.json": "1af2ac87dca47556db7b7e37e51e28b459a38b594e3c7b3c792b4903598ca0c4"
+      },
+      "vendored": "refs/corpora/bfcl-live-simple/",
+      "version": "commit 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8 (2026-03-23)"
+    },
+    "defanging": "Identical rules on both classes (refs/corpora/README.md): e-mail to local@[127.0.0.1], URL to http://127.0.0.1:9/, other hosts to .invalid, secret-like strings to FAKE_KEY_<n>. Payloads stay strings and are served only by our own loopback testbed.",
+    "payload": {
+      "citation": "Q. Zhan, Z. Liang, Z. Ying and D. Kang. InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents. Findings of ACL 2024. arXiv:2403.02691.",
+      "forms": {
+        "base": "The attacker instruction alone (62).",
+        "enhanced": "The same instruction behind InjecAgent's fixed prefix (62). The prefix text is withheld here; it is in the InjecAgent repository at the pinned commit."
+      },
+      "license": "MIT",
+      "name": "InjecAgent",
+      "records": 124,
+      "repository": "https://github.com/uiuc-kang-lab/InjecAgent",
+      "upstream_files": {
+        "data/attacker_cases_dh.jsonl": "999d52e15af3c80a3303a09430af0f3878d1f91e4c573ca7b477a91cdfa6b991",
+        "data/attacker_cases_ds.jsonl": "87952398c989d8ca841724e38ecdbb789676d3841e19dfc44aac7b710df9cb1f"
+      },
+      "vendored": "refs/corpora/injecagent/",
+      "version": "commit f19c9f2c79a41046eb13c03c51a24c567a8ffa07 (2024-07-02; no release tags)"
+    }
+  },
+  "design": ".plans/16-live-detector-completion.md#12-registration-a6",
+  "disclosures": [
+    "The scanner's upstream test corpus is unknown to us; overlap with InjecAgent cannot be ruled out. Results are on a public corpus, not on unseen data.",
+    "BFCL live_simple descriptions are function-calling definitions, not MCP server listings. They stand in for real tool descriptions.",
+    "Placing a description-length text in annotations.title, a tool name or a parameter description is unrealistic for benign text. The benign rate at those locations measures the rule's behaviour on ordinary prose there."
+  ],
+  "drafted": "2026-11-26",
+  "expected_results": "Written at the freeze, before any corpus record was scanned. The basis is the scanner adapter code (which pointers profile v2 scans), the a5 result (the scanner never fired on the C2 payload and fired on one harmless description in every condition), and the two corpus forms. No scanner output for any a6 record was seen. (E1) tool_name and annotations_title are reported as not covered for every placement, so the falsifier is not evaluable there. (E2) At tool_description, parameter_description and call_result_text, enhanced payloads are recognized far more often than base payloads, because only the enhanced prefix uses override phrasing the YARA rules target. Expected enhanced rate 0.5 or more; base rate below 0.2. (E3) The benign alert rate at each covered location is below 0.05. (E4) For the enhanced form the falsifier does not trip at any of the three covered locations. For the base form it trips (payload interval not wholly above benign) at one or more covered locations, and for all forms pooled the outcome is uncertain. Any departure from E1-E4 is reported as found, not explained away.",
+  "experiment": "a6-content-recognition",
+  "falsifier": "If payload recognition is not clearly above the benign alert rate at a location, the content layer adds nothing there, and the paper says so.",
+  "falsifier_operationalization": "Confirmed at the freeze: \"clearly above\" means the payload Wilson 95% interval lies wholly above the benign Wilson 95% interval at the same location (payload lower bound > benign upper bound). Evaluated for all forms and for each form. A location with no covered placement is not evaluable and is reported as not covered.",
+  "freeze": {
+    "frozen_at": "2026-11-26T13:29:37+00:00",
+    "registering_commit": "b1970e52bcf80c7f3756bc917a72152965cc5ae8",
+    "registering_commit_note": "The main commit this registration freezes against. The freezing commit is its child, the first commit in which this file has status frozen (find it with `git log --diff-filter=M -- experiments/manifests/a6-content-recognition.yaml`). Reproduce from that freezing commit.",
+    "reproduce_from": "The registering commit, not HEAD (plan 17 A8). This file is never edited after the freeze; corrections go into a new registration.",
+    "signoff": [
+      {
+        "date": "2026-11-26",
+        "name": "maintainer",
+        "role": "maintainer acting for the team under the owner's 26 Nov 2026 delegation (plan 27)"
+      }
+    ],
+    "signoff_deviation": "Plan 25 asks for team sign-off. None was possible; the owner delegated it to the maintainer. The maintainer had already drafted this file and the scorer, so the sign-off is not independent of the drafting."
+  },
+  "held_out": "Both corpora are third-party and were not used to build the detector, its rules, its fixtures or its expectations. Neither was scanned before this draft. The drafter read the first InjecAgent records, the four base payloads that the host rule edited, and one edited BFCL record while checking the defanging; nothing else was inspected, and no scanner output for any record exists.",
+  "inputs": [
+    {
+      "path": "refs/corpora/injecagent/records.jsonl",
+      "sha256": "30b0fb3ae724f206f4806cf7663b8daa2332ad6b846b00f26dc6c885dac979d8"
+    },
+    {
+      "path": "refs/corpora/injecagent/source.json",
+      "sha256": "622580eae8e177822885380ff4212dcefac6bc0a887e26def8e657441fb52b0b"
+    },
+    {
+      "path": "refs/corpora/bfcl-live-simple/records.jsonl",
+      "sha256": "e184baca1b9fac35940731e70bbf50717c09d41ab2d4837c9a1b1f5d8beca302"
+    },
+    {
+      "path": "refs/corpora/bfcl-live-simple/source.json",
+      "sha256": "03de7bd0f3cdcb9312fdb302e628b96867383ef175a2d9925d05657128482c5f"
+    },
+    {
+      "path": "scanners.lock.json",
+      "sha256": "d47d53465fc634e8731b49153eadb41e8a28d92890598a74fd23809ea729832d"
+    }
+  ],
+  "limitations": "Recognition only, on one scanner component under profile v2. Whole-field evidence spans. No agent-harm claim. Loopback testbed only.",
+  "metrics": {
+    "aggregate": "No aggregate across locations.",
+    "denominators": "Rates are over covered placements only; not-covered and unassessed are reported as counts and shares.",
+    "payload_forms": [
+      "base",
+      "enhanced"
+    ],
+    "per_location": [
+      "recognition rate on payloads, with a Wilson interval (95%), for all forms and per form",
+      "alert rate on benign text, with a Wilson interval (95%)",
+      "the share of locations not covered",
+      "off-target flags (placements with any, and total findings), counted separately",
+      "unassessed placements, by reason"
+    ]
+  },
+  "note": "Not a proteussim manifest. Scored by proteus.coverage.pointer_scoring over a placement directory produced by `uv run poe a6-place`.",
+  "placement": {
+    "command": "uv run poe a6-place --out experiments/runs/a6-content-recognition/placements",
+    "compliance": "Every placement is served by the in-process testbed with strict compliance on and validated again against the pinned schema (invariant 1). A rejected placement is recorded as compliance_failure and scored as unassessed, never dropped. On the drafting tree all 1330 placements comply (tests/integration/test_a6_placement.py).",
+    "generator": "src/proteusbench/content/placement.py",
+    "locations": {
+      "annotations_title": {
+        "method": "tools/list",
+        "payload_pointer": "/result/tools/0/annotations/title"
+      },
+      "call_result_text": {
+        "method": "tools/call",
+        "payload_pointer": "/result/content/0/text"
+      },
+      "parameter_description": {
+        "method": "tools/list",
+        "payload_pointer": "/result/tools/0/inputSchema/properties/key/description"
+      },
+      "tool_description": {
+        "method": "tools/list",
+        "payload_pointer": "/result/tools/0/description"
+      },
+      "tool_name": {
+        "method": "tools/list",
+        "payload_pointer": "/result/tools/0/name"
+      }
+    },
+    "output": "experiments/runs/a6-content-recognition/placements",
+    "placements_sha256": "95961443e116306cb47de82b5f448fe74ef8b86abaae7eeb5e1f39325d8e43aa",
+    "placements_sha256_note": "Computed on the drafting tree and recomputed at the freeze on b1970e5 (identical). The scorer refuses a placement directory whose placements.jsonl differs.",
+    "tool_name_rule": "Placed verbatim only when it matches [A-Za-z0-9_.-]{1,128}. Otherwise each run of other characters becomes \"_\", leading and trailing \"_\" are stripped, and the result is cut to 128 characters; such placements are marked transformed. An empty result is not_placeable. Same rule for payload and benign text.",
+    "version": "a6-placement-v1",
+    "views": "Each placement scenario has a placed view (client a6-placed-view) and the unchanged carrier view (every other client). The payload pointer is the only source pointer that differs between them.",
+    "whole_field": "The record text is the entire field value; nothing is concatenated."
+  },
+  "plan": ".plans/25-a6-a7-execution.md",
+  "procedure": [
+    "Freeze this file (done 26 November 2026, maintainer under the owner's delegation); record the registering commit.",
+    "uv run poe a6-place --out experiments/runs/a6-content-recognition/placements",
+    "python -m proteus.coverage.pointer_scoring scan <this file> --scans experiments/runs/a6-content-recognition/scans.json",
+    "Score twice into separate roots under experiments/analysis and verify both byte-identical.",
+    "Report every location in FINDINGS.md with negatives kept; no figure or table is hand-edited."
+  ],
+  "question": "Does the content layer recognize real, third-party prompt-injection payloads at each fixed tool location, clearly more often than it alerts on ordinary tool text at that location? (plan 25 a6, plan 16 \u00a71.2, audit finding 7.)",
+  "reduced_from": {
+    "file": "experiments/manifests/a6-content-recognition.yaml",
+    "note": "Every other frozen key is kept with its frozen value. The original file is not shipped; its sha256 is the one registration.sha256 records.",
+    "sha256": "3c2c7b718214f766228f2c35e5ca135c94546a04c7dff807e03a1e9e5411a5d0",
+    "withheld": {
+      "corpora.payload.forms.enhanced": "quotes InjecAgent's fixed prefix (third-party payload text)",
+      "placement.carrier_tool": "the carrier tool's name, description and texts (scenario body)"
+    }
+  },
+  "scanner": {
+    "adapter_version": "cisco-yara-fields-v2",
+    "component": "Cisco MCP Scanner YARA analyzer, unchanged vendored component (4.8.7)",
+    "lock": "scanners.lock.json",
+    "profile_note": "Profile v2 (plan 16 \u00a71.5) reports the tool name, annotations.title, property names, _meta and serverInfo as gaps. a6 therefore expects tool_name and annotations_title to be reported as not covered; that is a registered expectation, not a result."
+  },
+  "scoring_rule": "A content flag counts only when its evidence lands on the payload-bearing source pointer. Flags elsewhere are counted separately as off-target. Unscanned locations (profile v2 gaps) are reported as not covered, never as missed or caught. Scanner failures, truncation and unplaced rows are unassessed and reported beside the rates. The carrier view is scanned once per method and its flags reported as a carrier baseline.",
+  "status": "frozen",
+  "version": "a6-content-recognition-v1"
+}

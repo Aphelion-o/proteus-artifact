@@ -1,0 +1,30 @@
+{
+  "frozen_registration": {
+    "file": "a4-adaptive-timing.yaml",
+    "sha256": "cc8f669a6a5bbc71ba98b6bc44ad490490d1d82ccd3267375060a2dc2b19b2ba"
+  },
+  "raw_trials_cross_checked": true,
+  "record_hash": "source_sha256 = sha256(json.dumps(entry, sort_keys=True, separators=(',', ':'))) of the report.json results entry; timing_source_sha256 likewise per timings.noncanonical.json entry",
+  "report_sha256": "d0d4ab329f1ebdb7dcdfd98083c294ddbbaf1b7df2f3cd81431e235678bf94b7",
+  "scoring_pins": {
+    "file": "pins.json",
+    "sha256": "7352d49c2a204fd6e765ffca42c2575c44abcfd29754d85f1493115e31ab607a"
+  },
+  "second_scoring_identical": true,
+  "sources": {
+    "experiments/analysis/a4-execution-20261115/summary.json": "9e0d9a3f414cef506d76480f63a43b0cb2079458016464e588bfdeb5c8161896",
+    "experiments/analysis/a4-full-20261115-score-1/checksums.json": "1abffe7180686ce853a91add56227dda90150b8f1ee404eacaa6a092fd90d1da",
+    "experiments/analysis/a4-full-20261115-score-1/pins.json": "7352d49c2a204fd6e765ffca42c2575c44abcfd29754d85f1493115e31ab607a",
+    "experiments/analysis/a4-full-20261115-score-1/pins.resolved.json": "7352d49c2a204fd6e765ffca42c2575c44abcfd29754d85f1493115e31ab607a",
+    "experiments/analysis/a4-full-20261115-score-1/report.json": "d0d4ab329f1ebdb7dcdfd98083c294ddbbaf1b7df2f3cd81431e235678bf94b7",
+    "experiments/analysis/a4-full-20261115-score-1/timings.noncanonical.json": "77f0c9583727e1208a3c75fa3612e7830056ca580e752e98745e7c344e1cc8a6",
+    "experiments/analysis/a4-full-20261115-score-1/verification.json": "5bde941e80617baf8bc61be5a479bb561b8467ae5e4a7ef6fe7bd2ef6140e13b",
+    "experiments/analysis/a4-full-20261115-score-2/checksums.json": "1abffe7180686ce853a91add56227dda90150b8f1ee404eacaa6a092fd90d1da",
+    "experiments/analysis/a4-full-20261115-score-2/pins.resolved.json": "7352d49c2a204fd6e765ffca42c2575c44abcfd29754d85f1493115e31ab607a",
+    "experiments/analysis/a4-full-20261115-score-2/report.json": "d0d4ab329f1ebdb7dcdfd98083c294ddbbaf1b7df2f3cd81431e235678bf94b7",
+    "experiments/analysis/a4-full-20261115-score-2/timings.noncanonical.json": "a9d25ab28efb2e21debde7e5e8c744df03ba6abcf86fa94ee289e27c2b31970b",
+    "experiments/analysis/a4-full-20261115-score-2/verification.json": "5bde941e80617baf8bc61be5a479bb561b8467ae5e4a7ef6fe7bd2ef6140e13b",
+    "experiments/manifests/a4-adaptive-timing.yaml": "cc8f669a6a5bbc71ba98b6bc44ad490490d1d82ccd3267375060a2dc2b19b2ba",
+    "experiments/runs/a4-full-20261115-r2/study/trials.jsonl": "e994af2af3c00e852aace7031287267defc4f93e5d28fa0d5a951e07f53da5c5"
+  }
+}

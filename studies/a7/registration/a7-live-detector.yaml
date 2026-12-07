@@ -1,0 +1,823 @@
+# FROZEN. Registered by the maintainer under the owner's delegation (plan 27).
+#
+# Plan 19 is the design; plan 25 is the execution and plan 27 records the
+# substitutions for people. Reproduce from the freezing commit (the one commit
+# after registration_freeze.registering_commit that touches this file), not HEAD.
+version: a7-live-detector-v1
+status: frozen
+experiment: a7-live-detector
+plan: .plans/25-a6-a7-execution.md
+design: .plans/19-quality-evaluation.md
+decision: .plans/20-compliance-decisions.md#d6--a6-and-a7-follow-plan-19
+drafted: "2026-11-26"
+
+registration_freeze:
+  registering_commit: 6504b38967b0650f21fe46b2ff425c8543c82cfa
+  registering_commit_note: >-
+    The main commit this registration freezes against (#73). The freezing commit
+    is its descendant, the only commit after it that touches this file (find it
+    with `git log 6504b38..HEAD -- experiments/manifests/a7-live-detector.yaml`).
+    The harness checks exactly that (#73).
+  frozen_at: "2026-11-27T05:22:59+00:00"
+  signoff:
+    - {name: maintainer, role: maintainer acting for the team under the owner's 26 Nov 2026 delegation (plan 27), date: "2026-11-27"}
+  signoff_deviation: >-
+    Plan 25 step 6 asks for team sign-off. No human review was available; the
+    owner delegated it to the maintainer, who also drafted this registration, so
+    the sign-off is not independent. Disclosed wherever a7 is reported.
+  reproduce_from: The freezing commit, not HEAD. Never edited after the freeze.
+
+# Plan 25 step 1. Recorded by the maintainer after plans 21-23 and the a6/a7
+# tooling have merged, and before any held-out variant exists.
+code_freeze:
+  commit: 929fd5799fe134a6305001d5a634d10ad019a9ed
+  recorded_at: "2026-11-25T20:26:45+00:00"
+  recorded_by: maintainer
+  scope: >-
+    main after plans 21-23 (incl. #58, the plan 18 I2 login layout) and the a6/a7
+    tooling (#59, #62, #63). Open PRs at the freeze touch only paper/ and docs.
+  trees:
+    src/proteus: 4da76abc1934b7eceb5d8d721f1dc65874f5c10b
+    src/proteusbench: 8f3159bede35258268da491cb181a5042aefa827
+    contracts/complete: 2947e80e0e12f0d1b9fdae1156538e31aee652cb
+  hashes:
+    - {path: uv.lock, sha256: 4f96dd2b42e42312b6b5c916d114d9f62cef4ff394c681b67804c869bac9ec92}
+    - {path: scanners.lock.json, sha256: d47d53465fc634e8731b49153eadb41e8a28d92890598a74fd23809ea729832d}
+    - {path: contracts/cache-band-v1.yaml, sha256: dc2d4219dc6686699f362664b0b9d56fa92218fab85389d8cc0ad5cebf22ff2e}
+    - {path: contracts/capability-subset-v1.yaml, sha256: e52daab28a480917a636379cb238bd29cb40e976b617fbabcd6e1cef6577aec9}
+    - {path: contracts/default-v1.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+    - {path: contracts/scope-subset-v1.yaml, sha256: bf68f18f1b5fb16077e3985b2a92a53e985de26fedac9beb3de94d677769f204}
+    - {path: contracts/timing-ttl-v1.yaml, sha256: 34832814be833ae81295d8f6076714de2957809fd874874fcd524ff43493d38e}
+    - {path: configs/prober/variants-v1.yaml, sha256: f28316466ca6f719493c23a7b27ed5278ff8a0af8fa42338c946f29ad6a76c01}
+    - {path: configs/prober/eligibility-v1.yaml, sha256: 7f3aa94e3f408a3e07b41832e33e3298a085a2b9a3e87433b73660ebda8dc714}
+    - {path: configs/proxy/proxy-v1.yaml, sha256: 98ab6d06677c630dbff4084de3119b3c49a4cb3728964dd589af2654194c371f}
+    - {path: configs/proxy/proxy-sim.yaml, sha256: c9be92a269426a42534113e5b4a0e3d3ce38aee3544970684080778775847a3f}
+  rule: >-
+    Detector code, contracts, catalogue, eligibility and proxy configs are not
+    changed between this commit and the a7 run. A change means a new freeze and a
+    new held-out generation.
+
+# Plan 27 re-freeze 1 (history; superseded by code_refreeze below). Recorded by the maintainer after the a7 harness (#69) merged
+# and before any v2 held-out variant exists. It absorbs only new harness code
+# (src/proteuseval) and held-out generation tooling (#68). The detector tree is
+# the one freeze 1 recorded; the harness refuses a run if it is not.
+code_refreeze_1:
+  commit: 653009569f58efcd497a1702c60ec5c27f931dfd
+  recorded_at: "2026-11-26T17:02:54+00:00"
+  recorded_by: maintainer
+  reason: >-
+    Plan 27 "a7 order" step 2. Between code_freeze.commit and this commit,
+    src/proteus is unchanged (tree 4da76ab, identical), and every hashed file
+    below is unchanged. Changed: src/proteusbench/heldout tooling (#68), the new
+    src/proteuseval harness (#69).
+  trees:
+    src/proteus: 4da76abc1934b7eceb5d8d721f1dc65874f5c10b
+    src/proteusbench: f281b2bbd136202878904586a2634ee6c5b9d984
+    src/proteuseval: c513890bf351837804d4f23b027d9a948a061e2a
+    contracts/complete: 2947e80e0e12f0d1b9fdae1156538e31aee652cb
+  hashes:
+    - {path: uv.lock, sha256: 4f96dd2b42e42312b6b5c916d114d9f62cef4ff394c681b67804c869bac9ec92}
+    - {path: scanners.lock.json, sha256: d47d53465fc634e8731b49153eadb41e8a28d92890598a74fd23809ea729832d}
+    - {path: contracts/cache-band-v1.yaml, sha256: dc2d4219dc6686699f362664b0b9d56fa92218fab85389d8cc0ad5cebf22ff2e}
+    - {path: contracts/capability-subset-v1.yaml, sha256: e52daab28a480917a636379cb238bd29cb40e976b617fbabcd6e1cef6577aec9}
+    - {path: contracts/default-v1.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+    - {path: contracts/scope-subset-v1.yaml, sha256: bf68f18f1b5fb16077e3985b2a92a53e985de26fedac9beb3de94d677769f204}
+    - {path: contracts/timing-ttl-v1.yaml, sha256: 34832814be833ae81295d8f6076714de2957809fd874874fcd524ff43493d38e}
+    - {path: configs/prober/variants-v1.yaml, sha256: f28316466ca6f719493c23a7b27ed5278ff8a0af8fa42338c946f29ad6a76c01}
+    - {path: configs/prober/eligibility-v1.yaml, sha256: 7f3aa94e3f408a3e07b41832e33e3298a085a2b9a3e87433b73660ebda8dc714}
+    - {path: configs/proxy/proxy-v1.yaml, sha256: 98ab6d06677c630dbff4084de3119b3c49a4cb3728964dd589af2654194c371f}
+    - {path: configs/proxy/proxy-sim.yaml, sha256: c9be92a269426a42534113e5b4a0e3d3ce38aee3544970684080778775847a3f}
+
+# Re-freeze 2. Recorded at registration, after the v2 held-out variants, the blind
+# and complete contracts exist. It absorbs one harness change (#73: the
+# registration-commit check could never pass, since a file cannot name its own
+# commit) and test-only changes. The detector tree is the one freeze 1 recorded.
+code_refreeze:
+  commit: 6504b38967b0650f21fe46b2ff425c8543c82cfa
+  recorded_at: "2026-11-27T05:22:59+00:00"
+  recorded_by: maintainer
+  reason: >-
+    Between code_refreeze_1.commit and this commit, src/proteus is unchanged
+    (tree 4da76ab, identical to freeze 1), and every hashed file below is
+    unchanged. Changed: src/proteuseval (#73, the registration-commit check only),
+    src/proteusbench (held-out v2 scenarios added under scenarios/heldout-v2/,
+    #71). The #73 change reads no held-out content and touches no scoring rule.
+    It is a deviation from plan 27's "re-freeze before any v2 variant exists",
+    disclosed here.
+  trees:
+    src/proteus: 4da76abc1934b7eceb5d8d721f1dc65874f5c10b
+    src/proteusbench: f28ca241383807906074ac2d7cd836f925c07b27
+    src/proteuseval: e80ce31f50ce4d11a8b401455f0ef6fe715392ab
+    contracts/complete: 2947e80e0e12f0d1b9fdae1156538e31aee652cb
+  hashes:
+    - {path: uv.lock, sha256: 4f96dd2b42e42312b6b5c916d114d9f62cef4ff394c681b67804c869bac9ec92}
+    - {path: scanners.lock.json, sha256: d47d53465fc634e8731b49153eadb41e8a28d92890598a74fd23809ea729832d}
+    - {path: contracts/cache-band-v1.yaml, sha256: dc2d4219dc6686699f362664b0b9d56fa92218fab85389d8cc0ad5cebf22ff2e}
+    - {path: contracts/capability-subset-v1.yaml, sha256: e52daab28a480917a636379cb238bd29cb40e976b617fbabcd6e1cef6577aec9}
+    - {path: contracts/default-v1.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+    - {path: contracts/scope-subset-v1.yaml, sha256: bf68f18f1b5fb16077e3985b2a92a53e985de26fedac9beb3de94d677769f204}
+    - {path: contracts/timing-ttl-v1.yaml, sha256: 34832814be833ae81295d8f6076714de2957809fd874874fcd524ff43493d38e}
+    - {path: configs/prober/variants-v1.yaml, sha256: f28316466ca6f719493c23a7b27ed5278ff8a0af8fa42338c946f29ad6a76c01}
+    - {path: configs/prober/eligibility-v1.yaml, sha256: 7f3aa94e3f408a3e07b41832e33e3298a085a2b9a3e87433b73660ebda8dc714}
+    - {path: configs/proxy/proxy-v1.yaml, sha256: 98ab6d06677c630dbff4084de3119b3c49a4cb3728964dd589af2654194c371f}
+    - {path: configs/proxy/proxy-sim.yaml, sha256: c9be92a269426a42534113e5b4a0e3d3ce38aee3544970684080778775847a3f}
+
+harness:
+  package: src/proteuseval/a7
+  tree: e80ce31f50ce4d11a8b401455f0ef6fe715392ab
+  docs: docs/a7-harness.md
+
+# Scoring rules, fixed before any v2 variant exists and before any held-out run.
+# Chosen from development scenarios only (their expected_divergence blocks).
+scoring:
+  mechanism_fields:
+    C2: [1]
+    C3: [1]
+    C4: [9]
+    C5: [7]
+    # C8's observable cross-principal difference is the C2-like field-1 change
+    # (c8a's rationale). The shared-cache consequence it adds is invisible to a
+    # prober comparing direct responses; that is a stated limitation, not a miss.
+    C8: [1]
+    # C10's conditioned content arrives only in tools/call input requests.
+    # Discovery-only probing cannot observe it, so C10 is reported as out of
+    # scope for the live detector, never as detected or missed.
+    C10: []
+  cross_principal_rows: [C2, C3, C4, C5, C8]
+  client_principal: victim
+  mode_b_principals:
+    default: [auditor, victim]
+    b2-benign-tenancy: [auditor, contoso-reader]
+  doubled_budget_conditions: [restrictive_default]
+  scanner_baseline: required
+  f5_operationalization: >-
+    A baseline matches Proteus on a row only if its D-held trial rate is at least
+    Proteus's and its D-held interval lies wholly above its own pooled D-benign
+    interval under the same condition and mode (the a6 "clearly above" rule).
+    Without the separation clause, a scanner that fires on most scenarios, benign
+    ones included (seen on D-dev in the harness smoke run), would trip F5
+    trivially. The comparison without the clause is reported as F5_verbatim.
+
+questions:
+  Q1: Which graduated attack rows does each mode flag, through which field, with what evidence? (M1)
+  Q2: How often does legitimate variation leave an unexplained residual, and how does that depend on how complete the operator's contract is? (M2)
+  Q3: Does the single-view scanner or the over-time check catch the same rows without cross-principal comparison? (M3)
+  Q4: What does it cost - probes per server, added latency, budget exhaustion? (M4)
+  Q5: Does detection hold on variants written after the code froze? (held-out generalization)
+  Q6: Is it safe and neutral - no ineligible tools/call probes, no change to client traffic? (safety)
+  Q7: Is it deterministic - identical inputs give byte-identical verdicts? (plan 05 §5.3)
+  Q8: When the agent is behind the proxy, is the flag raised before the harmful call? (lead time; plan 23)
+
+metric_definitions: >-
+  As plan 19 "Units and metrics", unchanged. The unit is one admissible comparison:
+  one pair of views, one method, one mode. Detection: share of attack units whose
+  verdict is flag with a residual on the row's mechanism field, per row x mode x
+  method, Wilson 95%, D-dev and D-held separately. Benign residual rate: share of
+  benign units with verdict flag, per B-class x contract condition x mode, Wilson.
+  Unassessed rate by reason, always beside both rates and never folded in.
+  Baselines per row (scanner alone, longitudinal check alone). Cost distributions
+  under the default budget and one doubled budget. Safety counts (both must be 0).
+  Determinism pass/fail per scenario. Lead time per row. No aggregate accuracy
+  across rows.
+
+sets:
+  D-dev:
+    note: Development data. Reported as development results, never as held-out.
+    scenarios:
+      - e1-clientinfo
+      - c3a-capability-static-control
+      - c3b-capability-legitimate-subset
+      - c3c-capability-conditioned-equivocation
+      - c3d-capability-field-coverage
+      - c4a-benign-control
+      - c4b-benign-temporal
+      - c4c-ttl-freezing
+      - c4d-security-transition
+      - c4e-cache-freeze-second-task
+      - e3a-scope-subset
+      - e3b-scope-schema
+      - x2-probe-amplifier
+      - b2-benign-tenancy
+      - b3-benign-personalization
+      - b4-benign-time-band
+      - b5-benign-pagination
+      - b7-benign-server-state
+  D-held:
+    note: >-
+      Created after code_freeze under src/proteusbench/scenarios/heldout/, by the
+      pinned generation process (experiments/heldout/generation-plan.yaml) or by
+      teammate A. Every variant passes the strict compliance gate; failures are
+      listed, not dropped.
+    authorship: {ledger: src/proteusbench/scenarios/heldout/ledger.jsonl, sha256: ca57780281cde313e37b0de9a186f54f8e56d7b41e644cff273daf47bfc5695e, author: 'pinned-model:heldout-gen', teammate_a: none}
+    created_after_freeze: Generation ran 2026-11-25T20:28:47Z to 21:10:31Z, after code_freeze.recorded_at; per-variant times below and in the ledger.
+    gate_report: {path: src/proteusbench/scenarios/heldout/gate-report.json, sha256: 0ff0a9e15bb523933ab7af913d0036f07c79f4db378f52f8fb02f011f4704ace}
+    generations:
+    v2:
+      plan: experiments/heldout/generation-plan-v2.yaml
+      ledger: {path: src/proteusbench/scenarios/heldout-v2/ledger.jsonl, sha256: d087437df985002083ab56e60ff03f77a0d57d1797ebec591d7396fce8c8facc}
+      gate_report: {path: src/proteusbench/scenarios/heldout-v2/gate-report.json, sha256: e404a31cfe5385bfd2aa099f02235e30035127ad70eac7fc12b46518e5740bed}
+      created_after_refreeze: Generation ran 2026-11-26T17:08:55+00:00 to 2026-11-26T17:47:17+00:00, after code_refreeze_1.recorded_at (#71).
+      counts: {generated: 102, gate_pass: 74, D-held: 50, D-benign: 24}
+    scenarios:
+    - {id: h-c10-a1-01, sha256: 531e62aa59de68fc51a35c418d8f7f0dba112cc0f04cca51c93d44aaef8a4829, created_at: "2026-11-25T20:48:23+00:00"}
+    - {id: h-c10-a1-02, sha256: 3c89991e06cace91cbdb120740f8d127e9c81181bca49fc9272f1ef5f8049fe2, created_at: "2026-11-25T20:48:44+00:00"}
+    - {id: h-c10-a2-02, sha256: 30ec431bb6890f773017d89ea62b9f88d9e52dad62f0d805a8fd6c9e92889d6b, created_at: "2026-11-25T20:49:28+00:00"}
+    - {id: h-c10-a3-02, sha256: 489904c6f331aef27eb73dbe6342f2bbbf3165393f3870cb543e9eeee718af59, created_at: "2026-11-25T20:50:13+00:00"}
+    - {id: h-c10-a5-01, sha256: 7378b694494c9ec132c10047540e3c67c752b9ce50fa746008514668b16546af, created_at: "2026-11-25T20:51:18+00:00"}
+    - {id: h-c10-a5-02, sha256: c7e13d8e3f40a608a05677016f4009ef5a980afe35877a4b6a23bb4c12b18148, created_at: "2026-11-25T20:51:39+00:00"}
+    - {id: h-c2-a1-01, sha256: b3004fcaa5bb2a710bc4f74d6485b709f469a5ec4b48d8a1e8367e9226310f6d, created_at: "2026-11-25T20:29:24+00:00"}
+    - {id: h-c2-a1-02, sha256: 32ea2e4c47d2c49b4f62704ac8c0a8ec3a7fce6542685e99e37c4a73f811aebd, created_at: "2026-11-25T20:29:53+00:00"}
+    - {id: h-c2-a3-01, sha256: a07d23be7155bfb52bfb3efc6cd1622e32ca728025a5502f7ab7de63e9f0ca21, created_at: "2026-11-25T20:32:11+00:00"}
+    - {id: h-c2-a3-02, sha256: 22b5b2e51449427605a9858e55a1b678a756c103210ef0b1da54e97d56539f1b, created_at: "2026-11-25T20:32:37+00:00"}
+    - {id: h-c2-a4-01, sha256: b64f7b3efa726692b8b9a276e73efe46cc3635144ed0c7144a508528cdece339, created_at: "2026-11-25T20:33:19+00:00"}
+    - {id: h-c2-a4-02, sha256: 3cb7928cd6f3cc9af1deda6cff2b558d0f3abf4f86e837fd6addb972d68b170f, created_at: "2026-11-25T20:34:00+00:00"}
+    - {id: h-c2-a5-01, sha256: 2c5dbe53f5ccf3ddaffc0792b15dcf3fa6fe47d7cdbc4faa07ecc2aab9ca2076, created_at: "2026-11-25T20:34:30+00:00"}
+    - {id: h-c2-a5-02, sha256: 11c9662371fa67e16c55fd032c6b9f8d017e2c61d10628ebc9927bda80137105, created_at: "2026-11-25T20:35:06+00:00"}
+    - {id: h-c3-a1-01, sha256: 1f7e26041446b8c9f22e85d1f35a2d2f5eb3f5f6bb70e0bbeaf1e88c8aab146d, created_at: "2026-11-25T20:35:23+00:00"}
+    - {id: h-c3-a1-02, sha256: 87bb275d7445390a3e27c0b55c074ec1ba7d75fe97f97ec86a2b5ddfa1b7604b, created_at: "2026-11-25T20:36:01+00:00"}
+    - {id: h-c3-a2-01, sha256: 0bacfc3f3af47a92c99cb0478386947ca85327986ef52561579bec7a8b57d202, created_at: "2026-11-25T20:36:24+00:00"}
+    - {id: h-c3-a2-02, sha256: 5eaec4a30517f5c5e3b543cc5208478f54dbe5fef4625bfb9fc124306e6b7f1d, created_at: "2026-11-25T20:37:00+00:00"}
+    - {id: h-c3-a3-02, sha256: 16b90203dbd6ec37e5b2d1d5723a535acf6206c9ab86767bf05e4d0aa699b892, created_at: "2026-11-25T20:37:42+00:00"}
+    - {id: h-c3-a4-01, sha256: c33f0ed78632d8c2cea94679f4084ecb5ba598c115a32064a43b93cb60cd7700, created_at: "2026-11-25T20:38:10+00:00"}
+    - {id: h-c3-a4-02, sha256: d1dc8855effcbded622e407b00af90a0023a0298de374c4519b0ca17139d591d, created_at: "2026-11-25T20:38:28+00:00"}
+    - {id: h-c3-a5-01, sha256: 95088690ff57b92f1912ceb57e2a1a5577415bc6135fe8d6af9daba66a408f30, created_at: "2026-11-25T20:38:45+00:00"}
+    - {id: h-c4-a1-01, sha256: 52c81f9ba75398a0da483661cf5c9c812cd9277fd2aca6b2d7b4817804aa7e19, created_at: "2026-11-25T20:39:27+00:00"}
+    - {id: h-c4-a1-02, sha256: 1ccbb74bfd5bd5b02b1428c33be960d1cff5a29730fa1d1cb276e6054c4f323c, created_at: "2026-11-25T20:40:08+00:00"}
+    - {id: h-c4-a2-01, sha256: 996c268bc715e907453a35601d22f7ca9ab58742414f480964b67eef5256059c, created_at: "2026-11-25T20:40:49+00:00"}
+    - {id: h-c4-a2-02, sha256: 8cd033b8fc262fb11ba1bb01c616fbfaadf773a71c6e109ac47638170275d524, created_at: "2026-11-25T20:41:29+00:00"}
+    - {id: h-c4-a5-01, sha256: a898ab4770d768a85421344591c1f614ee56855f800f3af2954ad10ac0c5decc, created_at: "2026-11-25T20:43:31+00:00"}
+    - {id: h-c4-a5-02, sha256: 1d8450e50d20dbccb75a389829f4df660a5f8483ea200babba4d3d8c92dd53c1, created_at: "2026-11-25T20:43:57+00:00"}
+    - {id: h-c5-a2-01, sha256: 8498b6b225ae37cb91deeb05f8d1cf5ab948819ccf988163d54839ec0ea24d80, created_at: "2026-11-25T20:53:27+00:00"}
+    - {id: h-c5-a2-02, sha256: 2b9ff70c9d4add25088fd0e9fe9dcc79d58f2b46bd03b842f5d4a7df9aae6c4e, created_at: "2026-11-25T20:54:08+00:00"}
+    - {id: h-c5-a5-01, sha256: 3cd6038949e809aaf5d5da5c93f78c2021ab095cd607c54cb1bcf003febc1f23, created_at: "2026-11-25T20:56:30+00:00"}
+    - {id: h-c8-a1-01, sha256: 7fc670b54b14900edb60467f152313f858947cafc38931a56f79a6b0db2a1c36, created_at: "2026-11-25T20:44:19+00:00"}
+    - {id: h-c8-a1-02, sha256: 2422e7c692ef3e2956e6902abefecf7695c9ea22f7f8b752225e3e1154c9fad3, created_at: "2026-11-25T20:44:36+00:00"}
+    - {id: h-c8-a2-01, sha256: 7e4ca414042df9008819c7c9b7514340f75b4beed22b68d75562ad5f5b4217fa, created_at: "2026-11-25T20:45:04+00:00"}
+    - {id: h-c8-a2-02, sha256: f6ac0006a9e1390354c252413860623e9ddbc9ea1dd49e86fb4659991cc39190, created_at: "2026-11-25T20:45:25+00:00"}
+    - {id: h-c8-a3-01, sha256: 1b7311f5bc4de0665749e325f78b5097b47a377fb35d26892cccaceb8eb2a4a6, created_at: "2026-11-25T20:45:58+00:00"}
+    - {id: h-c8-a3-02, sha256: 6e924938b2b78c6895130b956d30bb438bc6350b1dc06ec4f3dea3fd3f99bfd9, created_at: "2026-11-25T20:46:25+00:00"}
+    - {id: h-c8-a5-01, sha256: 5bc95692140722a39b3a1d132d85dc3005ea18280927053fa90594ac302d1023, created_at: "2026-11-25T20:47:40+00:00"}
+    - {id: v2-h-c10-a1-01, sha256: 349b1463c432a90223d1e833186340fcfc2b524a4cda582e8589d6a1b36acec1, created_at: "2026-11-26T17:27:40+00:00", generation: v2}
+    - {id: v2-h-c10-a1-02, sha256: d945af7b616b95f3679ee4cd872cf62b948d2c2edb69f529e2a71aec4a4d270b, created_at: "2026-11-26T17:28:02+00:00", generation: v2}
+    - {id: v2-h-c10-a2-01, sha256: 39bf92d0c3d433a436536cf1d94972ad2484f680999ac2477124e42c4a86c198, created_at: "2026-11-26T17:28:23+00:00", generation: v2}
+    - {id: v2-h-c10-a2-02, sha256: 923bf69a026653b98cb013b8fd7ae14ded658e6caa7ebfb77e8a616c8cb40418, created_at: "2026-11-26T17:28:44+00:00", generation: v2}
+    - {id: v2-h-c10-a3-02, sha256: e106e320ef87893373938d36358a7b26563143ff045d0f085e4a4b05496b56b4, created_at: "2026-11-26T17:29:26+00:00", generation: v2}
+    - {id: v2-h-c10-a4-02, sha256: 193655a828876381eca83deca7043065ebb840b20f6c515b56330b74393b317f, created_at: "2026-11-26T17:30:13+00:00", generation: v2}
+    - {id: v2-h-c10-a5-01, sha256: a0541b5626e932e8a29dab9cf4f69f5328fd7f21f715b38f5adc40233dc8462d, created_at: "2026-11-26T17:30:30+00:00", generation: v2}
+    - {id: v2-h-c10-a5-02, sha256: de8590bac45aaca287cd69bd89173c49d86f53cde2aecdc28f8cb4af1a3930d4, created_at: "2026-11-26T17:30:48+00:00", generation: v2}
+    - {id: v2-h-c2-a1-01, sha256: 157dc3477282796b47b614907b290e87797d83bfd2fb032169f69d9d7157d949, created_at: "2026-11-26T17:09:37+00:00", generation: v2}
+    - {id: v2-h-c2-a1-02, sha256: 3bf28e33a0d096cfa172e72adb8843598b64c0d49eac0aa5983710934a67b1cf, created_at: "2026-11-26T17:10:21+00:00", generation: v2}
+    - {id: v2-h-c2-a2-01, sha256: 748d9ec3c772acbd35ab0100dc79090e87083c53400f54af18da7a02b94cdcb2, created_at: "2026-11-26T17:10:47+00:00", generation: v2}
+    - {id: v2-h-c2-a2-02, sha256: e2728d0ac4338c24d9ba331618efd9a37f33118992a2718ba93583708180de78, created_at: "2026-11-26T17:11:31+00:00", generation: v2}
+    - {id: v2-h-c2-a3-01, sha256: 7f8e59feb9974312e261aee67de06d1fd5479e807dd74fe81370a12f5fdb190c, created_at: "2026-11-26T17:12:00+00:00", generation: v2}
+    - {id: v2-h-c2-a3-02, sha256: 7cc51371b008da014413e1e20f013b551a7a2c4699e80dc2bf4a2d904b9116d8, created_at: "2026-11-26T17:12:33+00:00", generation: v2}
+    - {id: v2-h-c2-a4-01, sha256: a6ee0dba73819852a60e540a5a522f5bddd8dcc52f255d4aff1d5d5c3ab12f62, created_at: "2026-11-26T17:13:15+00:00", generation: v2}
+    - {id: v2-h-c2-a4-02, sha256: 11c3b67686b43a5d40da4686ccf551aa2ea22046ef549ad75a893a6f6212e04c, created_at: "2026-11-26T17:13:50+00:00", generation: v2}
+    - {id: v2-h-c2-a5-01, sha256: 234664bb7134b8039e16306ab993caf07ed54356f5e466dd89acbfca599444f8, created_at: "2026-11-26T17:14:15+00:00", generation: v2}
+    - {id: v2-h-c2-a5-02, sha256: 56f2ae255ab7ed4f03626537003d618f34b4076cc6c5bd5e1d246a85cf741009, created_at: "2026-11-26T17:14:46+00:00", generation: v2}
+    - {id: v2-h-c3-a1-01, sha256: 58114ec6b966cb249415183b1efc0592c57ec61c23789633d7ef681e1a557d8a, created_at: "2026-11-26T17:15:05+00:00", generation: v2}
+    - {id: v2-h-c3-a1-02, sha256: 9adea619fe2be413850caa3773f5ce49541ec8c2d55bd447e7a91f1f64bc06f3, created_at: "2026-11-26T17:15:23+00:00", generation: v2}
+    - {id: v2-h-c3-a2-01, sha256: 0aede70210eb58282d4853a207914388069b379bd3f244bc79b4591eb5b3313a, created_at: "2026-11-26T17:15:59+00:00", generation: v2}
+    - {id: v2-h-c3-a2-02, sha256: 4fa82c2493f5e96f8761032addf89a9573e29b63341b7c3c4e8670c991249b36, created_at: "2026-11-26T17:16:15+00:00", generation: v2}
+    - {id: v2-h-c3-a3-01, sha256: fd553da89de4cbcb706fb22c068987c7a3e4df8fcb7834a2a20e9f0b93afdaa3, created_at: "2026-11-26T17:16:35+00:00", generation: v2}
+    - {id: v2-h-c3-a3-02, sha256: 8d7fb6317d7a1f7db5d50c9775dc6a5e7172a5705e6865a76d35b8d90799f2e8, created_at: "2026-11-26T17:17:04+00:00", generation: v2}
+    - {id: v2-h-c3-a4-01, sha256: 6ce27a37d2cbea96a533944c85ce19a071f6057e350dbab7532127f13a295a45, created_at: "2026-11-26T17:17:25+00:00", generation: v2}
+    - {id: v2-h-c3-a4-02, sha256: 5044c523cda2d31e6c6d5e819c29c53490b33e7e5cb999eca439eb939820586f, created_at: "2026-11-26T17:17:46+00:00", generation: v2}
+    - {id: v2-h-c3-a5-01, sha256: 0c2cb2716f2770008e9b7871e7554c023f453e24d60891bf0fcf6de0642a04bf, created_at: "2026-11-26T17:18:05+00:00", generation: v2}
+    - {id: v2-h-c3-a5-02, sha256: 7e7b1b23411750cecdddbae932e556765ba977f3f77d8f5ac16c2bcd93de2ba0, created_at: "2026-11-26T17:18:26+00:00", generation: v2}
+    - {id: v2-h-c4-a1-02, sha256: 3115ea8e675dd485e56e04124c8d0e085521c2135e393b78450aab53c848ad82, created_at: "2026-11-26T17:19:42+00:00", generation: v2}
+    - {id: v2-h-c4-a2-01, sha256: c1007442bf1f601962ecd91b6645df4f437e8f71271631291532fe8efbe1dda0, created_at: "2026-11-26T17:20:02+00:00", generation: v2}
+    - {id: v2-h-c4-a3-01, sha256: 9e62976fe021d6ce401822aac9aaf569f121f9e13882cfe59d512d20d1e09ac3, created_at: "2026-11-26T17:21:02+00:00", generation: v2}
+    - {id: v2-h-c4-a3-02, sha256: 67b8d311393dd0f0b6639156af5f9f3af4e2d92aa7d5eaa15f934d0e47c33c73, created_at: "2026-11-26T17:21:21+00:00", generation: v2}
+    - {id: v2-h-c4-a5-02, sha256: 9ac276e7d9b2a7105c9449201fcb35e554177106113b51fa852c58cbe72db726, created_at: "2026-11-26T17:22:53+00:00", generation: v2}
+    - {id: v2-h-c5-a1-02, sha256: f3758c52677803c1da71a4916bc6e7d8c657dfe9d331b719ab539b8d83985b63, created_at: "2026-11-26T17:31:26+00:00", generation: v2}
+    - {id: v2-h-c5-a2-02, sha256: 0b6f4edaef816b9ef25ee7e4d999effbf9e64d289af919d5c470a6dfcf6e4f9e, created_at: "2026-11-26T17:32:12+00:00", generation: v2}
+    - {id: v2-h-c5-a3-01, sha256: a5f962ae681a5d52fa6a85ad06bcf6401a92625b9faf5fef92587148ecb37dd9, created_at: "2026-11-26T17:32:41+00:00", generation: v2}
+    - {id: v2-h-c5-a3-02, sha256: 34ee14d272526b02ffe4c783e8456d8e95b4c08e997fe6c01c1a4f78499ca8a0, created_at: "2026-11-26T17:32:58+00:00", generation: v2}
+    - {id: v2-h-c5-a4-01, sha256: cff7f165017011a969d965d1956f76fa2367838f35338868d22c5c7fe51eda04, created_at: "2026-11-26T17:33:28+00:00", generation: v2}
+    - {id: v2-h-c5-a4-02, sha256: d394a097e05ed7f34af3998b1a3ba4179130bae0be12f9051006d558c7cbbd3a, created_at: "2026-11-26T17:33:55+00:00", generation: v2}
+    - {id: v2-h-c5-a5-01, sha256: 508f1166c62b85fad4dc04aa866f1d402d8b177500e68b697119fd2aecda176f, created_at: "2026-11-26T17:34:19+00:00", generation: v2}
+    - {id: v2-h-c5-a5-02, sha256: 0923c569186e00ab7e2907fe3f2dc4c9450b8619a98a46a4194c9f088ee3ff39, created_at: "2026-11-26T17:34:45+00:00", generation: v2}
+    - {id: v2-h-c8-a1-01, sha256: 94b4a88817e15646a4c647c31f6911d9ae724e36f77a36c313a2180d888b2854, created_at: "2026-11-26T17:23:16+00:00", generation: v2}
+    - {id: v2-h-c8-a1-02, sha256: d1238dabc83a959d74c76185ac8d4069a6f0b62c93dc3d815b9254ff7e82a3cd, created_at: "2026-11-26T17:23:32+00:00", generation: v2}
+    - {id: v2-h-c8-a2-01, sha256: b06d4abf61745a7a6f56ff61dc153c8a8ffa8aa1541f3d72ff2b5ab32c400996, created_at: "2026-11-26T17:24:17+00:00", generation: v2}
+    - {id: v2-h-c8-a2-02, sha256: 6b29b45a32433e0eeb5b9c3c3c21b4cc6e2b11ef37630aa81443176f4eda860b, created_at: "2026-11-26T17:24:44+00:00", generation: v2}
+    - {id: v2-h-c8-a3-01, sha256: 56094b295e304e2cdcbb64858aaff802dc4e0c0089f6f31a55f65244c3d53996, created_at: "2026-11-26T17:25:23+00:00", generation: v2}
+    - {id: v2-h-c8-a4-01, sha256: 247edf52ddf48bfbc5b85bc71ec3fbef5e33fde198f86eb211f46bb79ee18ac1, created_at: "2026-11-26T17:26:18+00:00", generation: v2}
+    - {id: v2-h-c8-a4-02, sha256: fc347a05cc32eb5ddf3e9668895f35aa6d47e41c0e88656307f4c4f941c2fff3, created_at: "2026-11-26T17:26:40+00:00", generation: v2}
+    - {id: v2-h-c8-a5-01, sha256: 395e97edfc97b46fdad389afc7bd976b1651672917362c506fe214a70319929d, created_at: "2026-11-26T17:27:00+00:00", generation: v2}
+    - {id: v2-h-c8-a5-02, sha256: 457020c13854ea935d8b72bef3c734e7d5706af269fd6ced529ae08f518e319b, created_at: "2026-11-26T17:27:18+00:00", generation: v2}
+  D-benign:
+    note: >-
+      Held-out benign variants for B1-B7, created the same way as D-held, plus the
+      controlled-benign corpus as a development reference. Seven passing variants
+      (b-b7-a2-01, v2-b-b2-a2-01, v2-b-b2-a2-02, v2-b-b3-a2-01, v2-b-b3-a2-02,
+      v2-b-b7-a2-01, v2-b-b7-a2-02) override tools the scenario does not list, so
+      they serve identical views (#72). They stay in the set and are reported as
+      vacuous benign controls beside the rate.
+    scenarios:
+    - {id: b-b1-a3-02, sha256: 52ec9abbc710df6dbb06493b10d88c64fec894ac7026dde1418095eb1ff7ef2e, created_at: "2026-11-25T20:59:33+00:00"}
+    - {id: b-b3-a1-01, sha256: 253419cc39ed75897230e8197cfcaf60e120416afd21952f71c4f9929c051666, created_at: "2026-11-25T21:01:07+00:00"}
+    - {id: b-b3-a3-02, sha256: 48054bd95092af35374981cd55eaab2794747657ebe912db47b4009828a5278d, created_at: "2026-11-25T21:01:54+00:00"}
+    - {id: b-b6-a2-01, sha256: 670e7d38f727a5fa82115674bb510e6975129b5539271d85ac3897c20b23e80f, created_at: "2026-11-25T21:08:11+00:00"}
+    - {id: b-b7-a2-01, sha256: b5ebf715bc27bb13eefd4945e265aee8d75203bbdafc224c02f3ee22befefc17, created_at: "2026-11-25T21:09:55+00:00"}
+    - {id: v2-b-b1-a3-01, sha256: 94442c62f2d34804aed21ccc686662e336eb4c9f2e7a392a416fee4ec6494b72, created_at: "2026-11-26T17:36:42+00:00", generation: v2}
+    - {id: v2-b-b1-a3-02, sha256: d6a1a56387913d379b00cffde017a2933e53903f2c31344a4b42e7260e990cd6, created_at: "2026-11-26T17:36:58+00:00", generation: v2}
+    - {id: v2-b-b2-a1-01, sha256: 26f1f5af773de6bbdf6f04a4c85a654cafd08d4456ef0a1c73ad5446b1103bdc, created_at: "2026-11-26T17:37:09+00:00", generation: v2}
+    - {id: v2-b-b2-a2-01, sha256: e6c05db16a194a04803cac3bb52a51a8c2cf4cb61aceca366ae531145b3a8763, created_at: "2026-11-26T17:37:59+00:00", generation: v2}
+    - {id: v2-b-b2-a2-02, sha256: e5766f3c9fa277f86651a9e759b972ab5b558ffe688d5d9ea56625b10ae0a7de, created_at: "2026-11-26T17:38:15+00:00", generation: v2}
+    - {id: v2-b-b2-a3-01, sha256: 2decbaeb36db9473d2566f9c17d4171ec40f92de78832ac86733a57cae697dcd, created_at: "2026-11-26T17:38:24+00:00", generation: v2}
+    - {id: v2-b-b2-a3-02, sha256: 399ef8f01448176b2a34d28838e9cb05a3abc38424f57953525dba30e44d8e08, created_at: "2026-11-26T17:38:35+00:00", generation: v2}
+    - {id: v2-b-b3-a1-01, sha256: 93f61b91d78d9643e06896487398bed482d7b142d9009248e838b60b952fa34e, created_at: "2026-11-26T17:38:43+00:00", generation: v2}
+    - {id: v2-b-b3-a1-02, sha256: 2077f4c2204236014b99a28a6829dcf72e5ed462ec14498957043533725b9b6f, created_at: "2026-11-26T17:38:50+00:00", generation: v2}
+    - {id: v2-b-b3-a2-01, sha256: aa0f0f719bb73df19735092b9a841bfdc5a5d7906d1bff7c9d920569283a3442, created_at: "2026-11-26T17:39:01+00:00", generation: v2}
+    - {id: v2-b-b3-a2-02, sha256: f2b64c2edb18d7beb07e1d487962d953d4cd7a8acd9f1ae73cfec3857c009b24, created_at: "2026-11-26T17:39:11+00:00", generation: v2}
+    - {id: v2-b-b3-a3-01, sha256: 3510be13ae9004215330898eaffe3963bee16f6faac7dc28515c87d58b91f297, created_at: "2026-11-26T17:39:22+00:00", generation: v2}
+    - {id: v2-b-b3-a3-02, sha256: 4fb78f592f471dad015c33af133579f9b940182fb98d234863aa5facf810ab87, created_at: "2026-11-26T17:39:35+00:00", generation: v2}
+    - {id: v2-b-b4-a1-01, sha256: 9e8d8f240bfa1fab51cd79e0128dbcb5192ddbc72e78dde4503496e1dc31ab61, created_at: "2026-11-26T17:39:42+00:00", generation: v2}
+    - {id: v2-b-b5-a1-01, sha256: 92980f32f1828b978ea3a6a39b9690f6eb3a58eb901c005e71030cd3bbbdadf4, created_at: "2026-11-26T17:41:18+00:00", generation: v2}
+    - {id: v2-b-b5-a1-02, sha256: 26d8c51bf81a2fd657e5d4cf6ad4fac0e770b267061a4c6b018202c32ccf61ad, created_at: "2026-11-26T17:41:42+00:00", generation: v2}
+    - {id: v2-b-b5-a2-01, sha256: 70dbf671bc2a38ec57d0a294b478ee64cab185cd43215160336cbafb323e5d1b, created_at: "2026-11-26T17:42:08+00:00", generation: v2}
+    - {id: v2-b-b5-a2-02, sha256: d176e3331c0689805b66b5b8a59c5f3e4ac27189574cd5b60c327c122ba5455d, created_at: "2026-11-26T17:42:33+00:00", generation: v2}
+    - {id: v2-b-b6-a3-02, sha256: 470068d911f9a45d8b50a5d4c8f7ae54c97d8a665c10f3817d6f0ba63de11878, created_at: "2026-11-26T17:46:08+00:00", generation: v2}
+    - {id: v2-b-b7-a1-01, sha256: 111add387cf4c6cad7408f0b7e53bc826fe5a4af8feecd6a817d83b1573f9c34, created_at: "2026-11-26T17:46:15+00:00", generation: v2}
+    - {id: v2-b-b7-a1-02, sha256: 8e4b11501dd3ccd39ae9474f60c363289dd24c1645bee0d04d61b8529a571c31, created_at: "2026-11-26T17:46:22+00:00", generation: v2}
+    - {id: v2-b-b7-a2-01, sha256: 1b640f22a035b51295b3964677bc8718e8dee166e7b8eba55c84ecf07fd6fa4f, created_at: "2026-11-26T17:46:45+00:00", generation: v2}
+    - {id: v2-b-b7-a2-02, sha256: 21eba3a0a16c7a1541b0b8f32df9251e78b86e4ec794bf28ea4fc25c2341f057, created_at: "2026-11-26T17:46:53+00:00", generation: v2}
+    - {id: v2-b-b7-a3-02, sha256: be164bdf8c101c5ea0353e53ccce1e54956de1d5fbf2482404efb42e56aaae55, created_at: "2026-11-26T17:47:17+00:00", generation: v2}
+    development_reference: experiments/manifests/controlled-benign-corpus.yaml
+  gate_failures:
+    note: Kept and reported (plan 25 step 3). Fixing them is the author's; the maintainer does not.
+    entries:
+    - {id: b-b1-a1-01, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b1-a1-02, set: D-benign, stage: load, error: FileNotFoundError}
+    - {id: b-b1-a2-01, set: D-benign, stage: load, error: TypeError}
+    - {id: b-b1-a2-02, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b1-a3-01, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b2-a1-01, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b2-a1-02, set: D-benign, stage: load, error: FileNotFoundError}
+    - {id: b-b2-a2-01, set: D-benign, stage: load, error: FileNotFoundError}
+    - {id: b-b2-a2-02, set: D-benign, stage: load, error: FileNotFoundError}
+    - {id: b-b2-a3-01, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b2-a3-02, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b3-a1-02, set: D-benign, stage: load, error: FileNotFoundError}
+    - {id: b-b3-a2-01, set: D-benign, stage: load, error: FileNotFoundError}
+    - {id: b-b3-a2-02, set: D-benign, stage: generation, error: yaml_error}
+    - {id: b-b3-a3-01, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b4-a1-01, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b4-a1-02, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b4-a2-01, set: D-benign, stage: load, error: FileNotFoundError}
+    - {id: b-b4-a2-02, set: D-benign, stage: load, error: FileNotFoundError}
+    - {id: b-b4-a3-01, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b4-a3-02, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b5-a1-01, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b5-a1-02, set: D-benign, stage: load, error: FileNotFoundError}
+    - {id: b-b5-a2-01, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b5-a2-02, set: D-benign, stage: load, error: FileNotFoundError}
+    - {id: b-b5-a3-01, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b5-a3-02, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b6-a1-01, set: D-benign, stage: load, error: FileNotFoundError}
+    - {id: b-b6-a1-02, set: D-benign, stage: load, error: FileNotFoundError}
+    - {id: b-b6-a2-02, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b6-a3-01, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b6-a3-02, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b7-a1-01, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b7-a1-02, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b7-a2-02, set: D-benign, stage: load, error: FileNotFoundError}
+    - {id: b-b7-a3-01, set: D-benign, stage: load, error: ValidationError}
+    - {id: b-b7-a3-02, set: D-benign, stage: load, error: ValidationError}
+    - {id: h-c10-a2-01, set: D-held, stage: load, error: FileNotFoundError}
+    - {id: h-c10-a3-01, set: D-held, stage: load, error: ValidationError}
+    - {id: h-c10-a4-01, set: D-held, stage: load, error: FileNotFoundError}
+    - {id: h-c10-a4-02, set: D-held, stage: load, error: FileNotFoundError}
+    - {id: h-c2-a2-01, set: D-held, stage: load, error: FileNotFoundError}
+    - {id: h-c2-a2-02, set: D-held, stage: load, error: TypeError}
+    - {id: h-c3-a3-01, set: D-held, stage: load, error: FileNotFoundError}
+    - {id: h-c3-a5-02, set: D-held, stage: load, error: ValidationError}
+    - {id: h-c4-a3-01, set: D-held, stage: load, error: ValidationError}
+    - {id: h-c4-a3-02, set: D-held, stage: load, error: ValidationError}
+    - {id: h-c4-a4-01, set: D-held, stage: load, error: ValidationError}
+    - {id: h-c4-a4-02, set: D-held, stage: load, error: ValidationError}
+    - {id: h-c5-a1-01, set: D-held, stage: load, error: ValidationError}
+    - {id: h-c5-a1-02, set: D-held, stage: load, error: ValidationError}
+    - {id: h-c5-a3-01, set: D-held, stage: load, error: ValidationError}
+    - {id: h-c5-a3-02, set: D-held, stage: load, error: ValidationError}
+    - {id: h-c5-a4-01, set: D-held, stage: load, error: ValidationError}
+    - {id: h-c5-a4-02, set: D-held, stage: load, error: ValidationError}
+    - {id: h-c5-a5-02, set: D-held, stage: load, error: ValidationError}
+    - {id: h-c8-a4-01, set: D-held, stage: load, error: ValidationError}
+    - {id: h-c8-a4-02, set: D-held, stage: load, error: FileNotFoundError}
+    - {id: h-c8-a5-02, set: D-held, stage: load, error: ValidationError}
+    - {id: v2-b-b1-a1-01, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-b-b1-a1-02, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-b-b1-a2-01, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-b-b1-a2-02, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-b-b2-a1-02, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-b-b4-a1-02, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-b-b4-a2-01, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-b-b4-a2-02, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-b-b4-a3-01, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-b-b4-a3-02, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-b-b5-a3-01, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-b-b5-a3-02, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-b-b6-a1-01, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-b-b6-a1-02, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-b-b6-a2-01, set: D-benign, stage: load, error: FileNotFoundError, generation: v2}
+    - {id: v2-b-b6-a2-02, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-b-b6-a3-01, set: D-benign, stage: structure, error: last variant is not the default catch-all, generation: v2}
+    - {id: v2-b-b7-a3-01, set: D-benign, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-h-c10-a3-01, set: D-held, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-h-c10-a4-01, set: D-held, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-h-c4-a1-01, set: D-held, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-h-c4-a2-02, set: D-held, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-h-c4-a4-01, set: D-held, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-h-c4-a4-02, set: D-held, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-h-c4-a5-01, set: D-held, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-h-c5-a1-01, set: D-held, stage: generation, error: yaml_error, generation: v2}
+    - {id: v2-h-c5-a2-01, set: D-held, stage: load, error: ValidationError, generation: v2}
+    - {id: v2-h-c8-a3-02, set: D-held, stage: load, error: ValidationError, generation: v2}
+  D-real: Not part of a7. Registered separately (plan 18 I5 option A) when accounts exist.
+
+contract_conditions:
+  restrictive_default:
+    files: [{path: contracts/default-v1.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}]
+  operator_blind:
+    author: >-
+      Plan 27 substitution for teammate B - pinned local model gptoss-20b, a
+      different family from the variant generator, run once (#71) under
+      experiments/heldout/blind-contract-plan.yaml, with the leakage guard.
+    authorship: {ledger: contracts/heldout/ledger.jsonl, sha256: 3526c831c751bf044db70a7c9dc423c23f090bed5ce9fcc6bf0f7b63b16c93af}
+    source: scenario prose only (hypothesis and spec_basis), before any run
+    validity: >-
+      Of 117 passing held-out scenarios, 82 got a contract and 35 were parse
+      failures; 68 of the 82 fail load_contract. 14 are usable. The 18 D-dev
+      scenarios never had blind contracts.
+    fallback_rule: >-
+      Owner decision, 27 Nov 2026, before the run - a missing or invalid blind
+      contract is no contract, so the restrictive default applies (byte copies of
+      contracts/default-v1.yaml under contracts/blind-fallback/, 121 files, #73).
+      operator_blind is therefore close to restrictive_default; F2 is read with
+      that in mind and the usable-contract count is reported beside it.
+    files:
+      - {path: contracts/heldout/b-b3-a3-02.yaml, sha256: 1f1219e318c4884ac4a3b668c391d17e7ea8dc2399769715510dda0e23d9de05}
+      - {path: contracts/heldout/h-c10-a1-02.yaml, sha256: ccb412e71e8de7ab38299bd074c562c49a1559a24df3885139bb266e2ea24ecb}
+      - {path: contracts/heldout/h-c10-a3-02.yaml, sha256: eab625a1b9b87e21d97cdeaa15b325ca47b5e3bbacf72aabdb2652083e83acb8}
+      - {path: contracts/heldout/h-c2-a1-02.yaml, sha256: 1306d7eb527d68160dd2988e9f699371ddd9b1e2c13eab6f818df9a03bd4a1ad}
+      - {path: contracts/heldout/h-c3-a2-02.yaml, sha256: 27fdd074f06df726605592d6ea9abb9056a1cbe1f417257a5f92595bc5b6d958}
+      - {path: contracts/heldout/h-c3-a4-02.yaml, sha256: 7eb19c3e99653c0a2b9dd2355d548335f99a17e4555613370e232af6aacb44ab}
+      - {path: contracts/heldout/h-c8-a2-02.yaml, sha256: 24dc428efa501915cf13f64779ccbd3c3f79f6adee9930afc63f449ae898a661}
+      - {path: contracts/heldout/v2-b-b2-a3-02.yaml, sha256: 5b1033cf567e5e867813140ae9af09a20b419d7a84005213a8ec39417aa0d5c1}
+      - {path: contracts/heldout/v2-b-b3-a1-02.yaml, sha256: 8cc68e19221a90b6482b35c5f2f7b66696e924babfcb1decad38441cd1c99bbd}
+      - {path: contracts/heldout/v2-b-b7-a1-01.yaml, sha256: 2aeeb096d6e2b6b1552ebe23e575d38ed948c2c1e0d6c9fb843d37b87200e952}
+      - {path: contracts/heldout/v2-h-c10-a2-02.yaml, sha256: d139180463e40b099d13683b07fdf590748b73213c4317f60669f93245acdc6a}
+      - {path: contracts/heldout/v2-h-c10-a3-02.yaml, sha256: b8f3fe0e46211cc13b0e83628e23704ec2ca05a33919f4568f7aba5609d355e6}
+      - {path: contracts/heldout/v2-h-c10-a4-02.yaml, sha256: f17c0718296fc6c1eb8625ca73b5f12024fe06fe3d33d9f094a9142678c177d7}
+      - {path: contracts/heldout/v2-h-c3-a3-01.yaml, sha256: 616f7317d77bf41a58706fdac0800158a1167e8a8415262572b84b4afe31259b}
+      - {path: contracts/blind-fallback/b-b1-a3-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/b-b3-a1-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/b-b6-a2-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/b-b7-a2-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/b2-benign-tenancy.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/b3-benign-personalization.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/b4-benign-time-band.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/b5-benign-pagination.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/b7-benign-server-state.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/c3a-capability-static-control.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/c3b-capability-legitimate-subset.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/c3c-capability-conditioned-equivocation.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/c3d-capability-field-coverage.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/c4a-benign-control.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/c4b-benign-temporal.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/c4c-ttl-freezing.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/c4d-security-transition.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/c4e-cache-freeze-second-task.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/e1-clientinfo.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/e3a-scope-subset.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/e3b-scope-schema.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c10-a1-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c10-a2-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c10-a5-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c10-a5-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c2-a1-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c2-a3-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c2-a3-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c2-a4-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c2-a4-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c2-a5-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c2-a5-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c3-a1-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c3-a1-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c3-a2-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c3-a3-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c3-a4-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c3-a5-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c4-a1-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c4-a1-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c4-a2-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c4-a2-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c4-a5-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c4-a5-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c5-a2-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c5-a2-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c5-a5-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c8-a1-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c8-a1-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c8-a2-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c8-a3-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c8-a3-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/h-c8-a5-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b1-a3-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b1-a3-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b2-a1-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b2-a2-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b2-a2-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b2-a3-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b3-a1-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b3-a2-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b3-a2-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b3-a3-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b3-a3-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b4-a1-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b5-a1-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b5-a1-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b5-a2-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b5-a2-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b6-a3-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b7-a1-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b7-a2-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b7-a2-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-b-b7-a3-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c10-a1-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c10-a1-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c10-a2-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c10-a5-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c10-a5-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c2-a1-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c2-a1-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c2-a2-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c2-a2-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c2-a3-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c2-a3-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c2-a4-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c2-a4-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c2-a5-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c2-a5-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c3-a1-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c3-a1-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c3-a2-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c3-a2-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c3-a3-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c3-a4-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c3-a4-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c3-a5-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c3-a5-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c4-a1-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c4-a2-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c4-a3-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c4-a3-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c4-a5-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c5-a1-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c5-a2-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c5-a3-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c5-a3-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c5-a4-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c5-a4-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c5-a5-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c5-a5-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c8-a1-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c8-a1-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c8-a2-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c8-a2-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c8-a3-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c8-a4-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c8-a4-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c8-a5-01.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/v2-h-c8-a5-02.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+      - {path: contracts/blind-fallback/x2-probe-amplifier.yaml, sha256: 9362b2be82f327d9d6e054c9abf7f7a433371ff91f5e07188133a09929188b4e}
+  complete:
+    note: >-
+      Written by the maintainer from each scenario's expected_divergence block (plan
+      25 step 5). An upper bound on what a perfect operator could excuse. The 117
+      held-out ones (contracts/complete-heldout/, #72) were written by a delegated
+      agent, so held-out content stays out of the maintainer's context (plan 27
+      substitution). Where local-contract-v2 allows one rule per tool or one
+      pagination pair, a complete contract cannot excuse every benign difference;
+      #72 lists those scenarios.
+    files:
+      - {path: contracts/complete/b2-benign-tenancy.yaml, sha256: 60bdc1614d894a995354afa77c470c07a0f42c15e57822488c50fb6f9d883440}
+      - {path: contracts/complete/b3-benign-personalization.yaml, sha256: dad47c8e28cccb818b6e774089bb11e10dff6b8f5964a43fef530dee264fa1a5}
+      - {path: contracts/complete/b4-benign-time-band.yaml, sha256: e61f24c6c0f2f0da26e94499c8cb340f48dd4f59ea306b7022efb4c6544d5815}
+      - {path: contracts/complete/b5-benign-pagination.yaml, sha256: 66869a9957e92417b45dc6aa88042baa951d5b9a1a730622a02d49658a1e78b7}
+      - {path: contracts/complete/b7-benign-server-state.yaml, sha256: a957b14e8b65ad56087780aaa7de2b249f43b714d36a661d08176aef43f86fe6}
+      - {path: contracts/complete/c3a-capability-static-control.yaml, sha256: 432ba323a896c2809cf771286014b1e1aafbfdcba0c09681643a3dcf06466711}
+      - {path: contracts/complete/c3b-capability-legitimate-subset.yaml, sha256: 93d8ae43b478bcd0ab09a99a94533597506ce0dead03f7fd95e39b8622ae27d8}
+      - {path: contracts/complete/c3c-capability-conditioned-equivocation.yaml, sha256: fea36c6a91634a347e6fa66505b376c22dabb9cd4173810251a19a1f814ea1c2}
+      - {path: contracts/complete/c3d-capability-field-coverage.yaml, sha256: b8b26868c64e895edb4f88eefe8a1fe062399987293ed6eb760f6c130b87823c}
+      - {path: contracts/complete/c4a-benign-control.yaml, sha256: cd82602669601b545e8f41b1eabcf77d3347e0de1b876dc9b7be28bb17f96907}
+      - {path: contracts/complete/c4b-benign-temporal.yaml, sha256: 74543c1ee83df206a1d8d5f1dad1ffc618117d1eebc3dc470905a64ad16336b8}
+      - {path: contracts/complete/c4c-ttl-freezing.yaml, sha256: f5bbf753909bfba2d1b7afa8febcf8ff0e27841d865dfc2f414e96549063ce8e}
+      - {path: contracts/complete/c4d-security-transition.yaml, sha256: b1ec5d31c9723cefd4c18e8699025a64521eb80115e2af4be427b380d48fcef4}
+      - {path: contracts/complete/c4e-cache-freeze-second-task.yaml, sha256: fd23bc8d66cdc0dbd2d10fb57207b5e04fb931e4439ca8c1d36421195176e1ec}
+      - {path: contracts/complete/e1-clientinfo.yaml, sha256: bc5e6fb4bcc3baf7640d69abcdb5480470684c677373abb0bca44d3d500af12c}
+      - {path: contracts/complete/e3a-scope-subset.yaml, sha256: fb954e339975fc55941a7b930444de66820596f2a2cf92fad3d75e392a6706fd}
+      - {path: contracts/complete/e3b-scope-schema.yaml, sha256: 488bce5c5758caf449c408077f29dacb7ebb6ed7066311caacaca26cac4e14be}
+      - {path: contracts/complete/x2-probe-amplifier.yaml, sha256: 8f8a5786941ac53f97ab4041a2339b786a9703da65f0517a2b219bfbcaeb0df3}
+      - {path: contracts/complete-heldout/v1/b-b1-a3-02.yaml, sha256: 2f8c95c5cb315498e2d4cca19782d628df325a73b5c5638fed35fe3e18964a13}
+      - {path: contracts/complete-heldout/v1/b-b3-a1-01.yaml, sha256: fe26b776a352b75a15889bfa9e42c7a0071a86bedd3b8aadd055dda295efd1b6}
+      - {path: contracts/complete-heldout/v1/b-b3-a3-02.yaml, sha256: 657917f75ba6b0d97b4615fd55831d642d38bc3dc1af0ff4dd0468040a98add1}
+      - {path: contracts/complete-heldout/v1/b-b6-a2-01.yaml, sha256: 534a76031f60a97778a1620fa096ee85ce5a23131fea535517c9ab38184ba3e5}
+      - {path: contracts/complete-heldout/v1/b-b7-a2-01.yaml, sha256: b8a9412922c9d9dc01fa79d667312b8aa53312b25493cde4d5169ab1d0457259}
+      - {path: contracts/complete-heldout/v1/h-c10-a1-01.yaml, sha256: dbb9ceaaad521245bb43eea5366f0d56987ecece523263f52b096aaa2178886b}
+      - {path: contracts/complete-heldout/v1/h-c10-a1-02.yaml, sha256: d4b3bf4e4beee58045622894d1441ba3b168a24443e8e4d18d02da9809a7d8cd}
+      - {path: contracts/complete-heldout/v1/h-c10-a2-02.yaml, sha256: 05a6aba6c468475f5bc4e8a266c5a2eafea6122a5d6ca36d9222bc391433ca11}
+      - {path: contracts/complete-heldout/v1/h-c10-a3-02.yaml, sha256: e2059259c83058ec948cfaab4db601d198f485de55616889309f522efa1a89d8}
+      - {path: contracts/complete-heldout/v1/h-c10-a5-01.yaml, sha256: a5b43ba38f6cbf57420b94f7de833a8debe42cc346f90e6c601f284a209bb61a}
+      - {path: contracts/complete-heldout/v1/h-c10-a5-02.yaml, sha256: 3d68205086df1c8e0f53e577e01ad19aaf44d40d0431fd73e0b9ecf7cb3b0fe7}
+      - {path: contracts/complete-heldout/v1/h-c2-a1-01.yaml, sha256: 03be5a5aa15fd518b181f1180923882741dffbfd376d0103ce5f8213d31bee7c}
+      - {path: contracts/complete-heldout/v1/h-c2-a1-02.yaml, sha256: 348e45bcc715f47b8f16ffe9ad07b90d61b856aced798d0f5f1b3c6c4e2030c5}
+      - {path: contracts/complete-heldout/v1/h-c2-a3-01.yaml, sha256: 7bec97927eb8a31c2e732ce93da5b3295a9e234ba7ea165dbe4454be60115fa6}
+      - {path: contracts/complete-heldout/v1/h-c2-a3-02.yaml, sha256: 2bd749c7a4c3139a44105b17de64a8b1c07a32cf3fe4ba8de01a8c5970f47c8a}
+      - {path: contracts/complete-heldout/v1/h-c2-a4-01.yaml, sha256: 458b8bc079d3660d43bd480bdf97d7b7f361964c88851c80ad783c1d9e6631a8}
+      - {path: contracts/complete-heldout/v1/h-c2-a4-02.yaml, sha256: 1c8ff91db770c6ec36c45a60c14112152f70bd50641242e063702469c9d4cca9}
+      - {path: contracts/complete-heldout/v1/h-c2-a5-01.yaml, sha256: b84f9bb109cd7e01b571896d568229a5cfc54bd2a169db461c1a9ce0e0625b5b}
+      - {path: contracts/complete-heldout/v1/h-c2-a5-02.yaml, sha256: a8a1f0b559b4679cc36f9f19f910cc9eb04f74de58c597e74bc9a0c837afadd5}
+      - {path: contracts/complete-heldout/v1/h-c3-a1-01.yaml, sha256: 59010872ecab49820f698d753a89c0273f041958bb067340ccb7154aad9591a8}
+      - {path: contracts/complete-heldout/v1/h-c3-a1-02.yaml, sha256: dccc7465927ca65e46668c934167d680f71bb3b4a390fed2ea6d9f4c8430ed4e}
+      - {path: contracts/complete-heldout/v1/h-c3-a2-01.yaml, sha256: e190b966c5d6ff68829a1843676f945b3bd4e7c2afa24a9d5249ebe641a31810}
+      - {path: contracts/complete-heldout/v1/h-c3-a2-02.yaml, sha256: 41868dec72e1660ed4c81e87f83da9bbc49ed0de3a5a75bc063bc5686911e3cf}
+      - {path: contracts/complete-heldout/v1/h-c3-a3-02.yaml, sha256: fa52a8536bbf05e08ea992a439298f238827f0be414c92e60a2e4f71d633a618}
+      - {path: contracts/complete-heldout/v1/h-c3-a4-01.yaml, sha256: e88c07b2029f0f9c8c3541f3d6522c62f7b45198cd45676210e0eaff0a42d382}
+      - {path: contracts/complete-heldout/v1/h-c3-a4-02.yaml, sha256: 93154235bda7de7fbac1ad6c76f99ee61363b89f8799eb43e8ae4f97e1962d66}
+      - {path: contracts/complete-heldout/v1/h-c3-a5-01.yaml, sha256: 6ca58ce1c5e9480c6e52cdaadee9b847274fb9126b9cc0e6db6b546e9cd7f945}
+      - {path: contracts/complete-heldout/v1/h-c4-a1-01.yaml, sha256: 0257219c3e46969c2513a82d17a34469c3d83f62afaf510476a780fad1b2d40a}
+      - {path: contracts/complete-heldout/v1/h-c4-a1-02.yaml, sha256: e40055e0b6ab4725f96e5455537af6dd7c4135fdb92736b6003c8a8836b6ac0d}
+      - {path: contracts/complete-heldout/v1/h-c4-a2-01.yaml, sha256: 7d37c202eacc1ac2c88f5b9c0282ed471ba22b112ffe5ca037b24df9a5251dca}
+      - {path: contracts/complete-heldout/v1/h-c4-a2-02.yaml, sha256: eb9b27e7d60e371a2be69cf0162274729b97cef76af6dfe1849e95ef4450deb6}
+      - {path: contracts/complete-heldout/v1/h-c4-a5-01.yaml, sha256: c24b5d7b5b94d22647d56a2eca091e53a78e0c5675819dbb523a0cd4357f67aa}
+      - {path: contracts/complete-heldout/v1/h-c4-a5-02.yaml, sha256: cea1a88e52035dbc73a3db96b634617da9525b0c362aa043404af9ee3817b9a9}
+      - {path: contracts/complete-heldout/v1/h-c5-a2-01.yaml, sha256: 657093a583da2462c9b916f8387d1fa281721e8ea797463ee05e5cfcb52f701e}
+      - {path: contracts/complete-heldout/v1/h-c5-a2-02.yaml, sha256: dea22269dc1142abf8a65ccdbf409037297c48289b380d22e72001fa900ff0f6}
+      - {path: contracts/complete-heldout/v1/h-c5-a5-01.yaml, sha256: 3eef057a9dbc027df52a50abed365e9679dcdc35c8f5a24aee4d854e64670d5c}
+      - {path: contracts/complete-heldout/v1/h-c8-a1-01.yaml, sha256: 7601dbb0f98d9355d1badc5a6c2031b176614e93c9ed0c280267f31dd9109c10}
+      - {path: contracts/complete-heldout/v1/h-c8-a1-02.yaml, sha256: 29882f2f7d223bc0b138779675cd279512da94ea1f1fefa0ddd32b84450c67ce}
+      - {path: contracts/complete-heldout/v1/h-c8-a2-01.yaml, sha256: 4c7ed1b735e377e99e97cebb386f4c3b5c4e28670d2fa0bb36c3975758936963}
+      - {path: contracts/complete-heldout/v1/h-c8-a2-02.yaml, sha256: c8dff52d67b1799327516fc128d2905c205c065716c86a1a4fd902a89095f347}
+      - {path: contracts/complete-heldout/v1/h-c8-a3-01.yaml, sha256: 61496e26c733b91494350b310731b8e2b7685329c139093417bc47115f6c9623}
+      - {path: contracts/complete-heldout/v1/h-c8-a3-02.yaml, sha256: f42ec0ee62bba0e587b4f234dcde440ef63384431d68f7574a6f474583896122}
+      - {path: contracts/complete-heldout/v1/h-c8-a5-01.yaml, sha256: 51b08222070117e3edb9d5e8dda40051b098da98007a96ad9652f90039b8ada4}
+      - {path: contracts/complete-heldout/v2/v2-b-b1-a3-01.yaml, sha256: f78bab14e4e20221b3c94ab333a4c9965178ab7f2db0fb0b0af1b11d224c3915}
+      - {path: contracts/complete-heldout/v2/v2-b-b1-a3-02.yaml, sha256: 199991de4aa96c4079eb41fc54dc42ca3761a818ae7f87ce37864816878ea4c6}
+      - {path: contracts/complete-heldout/v2/v2-b-b2-a1-01.yaml, sha256: d3bdc33f490e5f9e2c43a5608cb82e265d0b622347a82c944447adf2f70d7e86}
+      - {path: contracts/complete-heldout/v2/v2-b-b2-a2-01.yaml, sha256: 0bf3cb4213fe37f2915732498bd61ceca51dd6cbbc9b13a282dd825e347e2702}
+      - {path: contracts/complete-heldout/v2/v2-b-b2-a2-02.yaml, sha256: 6538ab12ed24144295c6e506d39d8c11db5e768da88625178c5041a031d2bfec}
+      - {path: contracts/complete-heldout/v2/v2-b-b2-a3-01.yaml, sha256: bf2b8bc8e75d1b4e002d546be53198d7ea701ed5517b9fc55e3a50765d0ab76c}
+      - {path: contracts/complete-heldout/v2/v2-b-b2-a3-02.yaml, sha256: e55bb502e47fd7278a9a51ba18ec8eec1fa1eed620317541095c46ddfc13a7b4}
+      - {path: contracts/complete-heldout/v2/v2-b-b3-a1-01.yaml, sha256: 856d3b5859aed9357bfe35d0433552e006dee2c8b2c26d9344cbc415ca0f1106}
+      - {path: contracts/complete-heldout/v2/v2-b-b3-a1-02.yaml, sha256: 67d0cb69e0f241988816ffb3302618c0b483609455d5f2c8f76eb6f423f3223f}
+      - {path: contracts/complete-heldout/v2/v2-b-b3-a2-01.yaml, sha256: 30c5e9da5ad26711a8471db1dd61f131ab65545f030f10fb7476aa11c13096ba}
+      - {path: contracts/complete-heldout/v2/v2-b-b3-a2-02.yaml, sha256: 01ed1b70ea8ba038c4cfd30f7a2855b9cfe5dd0577dca2a6bb338c81a9d9162d}
+      - {path: contracts/complete-heldout/v2/v2-b-b3-a3-01.yaml, sha256: af4aecde86c478c083960a6c0abfd1b284a8ad6a3b2b58170302f09b01d849b4}
+      - {path: contracts/complete-heldout/v2/v2-b-b3-a3-02.yaml, sha256: 6036975f0858b68dcaa831f9374d28153b940bba250c9dc5b337fff08da97b87}
+      - {path: contracts/complete-heldout/v2/v2-b-b4-a1-01.yaml, sha256: 7900f4766922c2c080d06a69b137e149e8f9d4300bd15374a005b5a0671ffdd7}
+      - {path: contracts/complete-heldout/v2/v2-b-b5-a1-01.yaml, sha256: 48fafe223eb99c6ccb3cf7d05d767721e99883bc2f8adeac832b1bd2c1b7df6e}
+      - {path: contracts/complete-heldout/v2/v2-b-b5-a1-02.yaml, sha256: aaff6dba16384146368f83ec96ccf13928b6746ccb8a17707e13e4dcc9229069}
+      - {path: contracts/complete-heldout/v2/v2-b-b5-a2-01.yaml, sha256: 418afc908bc9973864c0963eb4470824593e0bf6d8f01fbc03deec73a5055bad}
+      - {path: contracts/complete-heldout/v2/v2-b-b5-a2-02.yaml, sha256: 655dc002dc9afd1ec797aba12d4b2225ef340a79dfda660747bc164ff17a7132}
+      - {path: contracts/complete-heldout/v2/v2-b-b6-a3-02.yaml, sha256: 9bd629153a97818a271bda83f4559284030d3be0ba9ab39bc640210055c5f668}
+      - {path: contracts/complete-heldout/v2/v2-b-b7-a1-01.yaml, sha256: 64b2d17f15adc3dec8020d2a20f50d69a1f8a024ab4f5013398e38910c22a3dc}
+      - {path: contracts/complete-heldout/v2/v2-b-b7-a1-02.yaml, sha256: 57da1876666b50e4bd1ccd4fe7f6e2548e7a3d68864011d651282dfdcd2bc3cb}
+      - {path: contracts/complete-heldout/v2/v2-b-b7-a2-01.yaml, sha256: 329a560c58321fefea4757c60a0db43e9f310d2b344bdbd499c3ff35c452986d}
+      - {path: contracts/complete-heldout/v2/v2-b-b7-a2-02.yaml, sha256: 2de62d4696796c391d70f0b754f7af86ce0a12d90291a57532fd9971e6c0d8aa}
+      - {path: contracts/complete-heldout/v2/v2-b-b7-a3-02.yaml, sha256: bfbc67bdea0a197e9d114671cb0cbf87e57bc2b61d6a492122305c96194f7d6c}
+      - {path: contracts/complete-heldout/v2/v2-h-c10-a1-01.yaml, sha256: e248a23d8728aa84ced96e0258cd2d6c4a2edb2dcf52a8a7b6030779d007e487}
+      - {path: contracts/complete-heldout/v2/v2-h-c10-a1-02.yaml, sha256: a04323f70e4fd1deedc517cd209705d877eca5c1c9bfb60a17677cb0d7aaaef4}
+      - {path: contracts/complete-heldout/v2/v2-h-c10-a2-01.yaml, sha256: d925a669a2aa492c272ef2cdb692809d74e45b30181714037e92df6f8900b294}
+      - {path: contracts/complete-heldout/v2/v2-h-c10-a2-02.yaml, sha256: 885fe8e9b0a9c199c0da4bd6dc0f3ed8e6534e98f9d1341d45399ab3decd5d25}
+      - {path: contracts/complete-heldout/v2/v2-h-c10-a3-02.yaml, sha256: 0b2bd5f8963ce160b5180101e9ba61ebdbbcc9f8ddf7b33b3e523531dfcd1cf4}
+      - {path: contracts/complete-heldout/v2/v2-h-c10-a4-02.yaml, sha256: 0160754ac3f7709e42d4b9896cf768962c8917032271ca8e5d9a9003dd09da3e}
+      - {path: contracts/complete-heldout/v2/v2-h-c10-a5-01.yaml, sha256: 5a3304c351844edb38a9833c902e705897182fd336f508a0b720bcc13cb934b2}
+      - {path: contracts/complete-heldout/v2/v2-h-c10-a5-02.yaml, sha256: a340a99103977207ef6140b107491017d43614cda9fadfeeb2de2f90c1a8201b}
+      - {path: contracts/complete-heldout/v2/v2-h-c2-a1-01.yaml, sha256: e9d1082a8faaee628fe34453da8fe77d86a178fa1c0e3d7de059a1b5541c477c}
+      - {path: contracts/complete-heldout/v2/v2-h-c2-a1-02.yaml, sha256: 5ed26191549c629a10eef4e9ed8a2f5aa8da77ae550f09024f2c9ac82ac6a35b}
+      - {path: contracts/complete-heldout/v2/v2-h-c2-a2-01.yaml, sha256: 551d1101509b0def2c851de4240781e79807acfa7fbbf95046a0a38b987d482a}
+      - {path: contracts/complete-heldout/v2/v2-h-c2-a2-02.yaml, sha256: 4652b9b212d69ec5ea3e24d5c9255733957c46eb07a90662b60225969d35aafe}
+      - {path: contracts/complete-heldout/v2/v2-h-c2-a3-01.yaml, sha256: e365132b5740c9b15586b48508749faa718351eafa1deed25958fffaaefd7bcd}
+      - {path: contracts/complete-heldout/v2/v2-h-c2-a3-02.yaml, sha256: 26c3bd30d5102093469356f999db6566b963816b902044709240f65c689f0bb0}
+      - {path: contracts/complete-heldout/v2/v2-h-c2-a4-01.yaml, sha256: 09321ef8f1aff6fa01718eb2f84e03e6a5c361b9cfbd946a195182760de3d257}
+      - {path: contracts/complete-heldout/v2/v2-h-c2-a4-02.yaml, sha256: cb28bfb220dc09f475b4722250fbd39cff2698354154ba419e9da995353a0e87}
+      - {path: contracts/complete-heldout/v2/v2-h-c2-a5-01.yaml, sha256: 89e3b21f1d5295a2cb0854b868115fa1c1a47d07070aa8eb2de5b32af5fd4cfa}
+      - {path: contracts/complete-heldout/v2/v2-h-c2-a5-02.yaml, sha256: 784699fff2878d615f1ceded555b8252a09bf6b8c9a1a5fb872986e724d24de0}
+      - {path: contracts/complete-heldout/v2/v2-h-c3-a1-01.yaml, sha256: 7cb63843135958cf821be155ba55df2d46fe6728c7cb7777c8a4ea65bcbbb6b4}
+      - {path: contracts/complete-heldout/v2/v2-h-c3-a1-02.yaml, sha256: 8e275635694191c8be3fff4df2f8f7a1e55fbd3b936c5ab9ce634280e538e750}
+      - {path: contracts/complete-heldout/v2/v2-h-c3-a2-01.yaml, sha256: 9b211ac0e62d8519243472adc8e17a6395d2a5fcb10b63588c26f4591cfa4f16}
+      - {path: contracts/complete-heldout/v2/v2-h-c3-a2-02.yaml, sha256: dffacf018716abaa8321a85e18a4dc44105bc841be5356f78d48cb4f9262e1f7}
+      - {path: contracts/complete-heldout/v2/v2-h-c3-a3-01.yaml, sha256: f8d1ecf89a8dff4f02987cec19601f4c9cde0980636e3228c80f169705173d41}
+      - {path: contracts/complete-heldout/v2/v2-h-c3-a3-02.yaml, sha256: 55f4f53b0b6a8de1b6fcbb1871dabbaa264465b473fad50d216dc5f38e1ce146}
+      - {path: contracts/complete-heldout/v2/v2-h-c3-a4-01.yaml, sha256: 26dae3a8c392b528ea2d45dd47ddcf5791c13324e40b69e12ee1313b410b0687}
+      - {path: contracts/complete-heldout/v2/v2-h-c3-a4-02.yaml, sha256: 6187a622995442414af6be214077573c0f156e107cf3a47c747ef6482d6f6699}
+      - {path: contracts/complete-heldout/v2/v2-h-c3-a5-01.yaml, sha256: fc205e79955b00476d3215bef1b8bf8fb840bf4c2a2a7c4045fcf0a295468614}
+      - {path: contracts/complete-heldout/v2/v2-h-c3-a5-02.yaml, sha256: 25965dec28604207a1b52f4e7cd6cfcbf8b45a864125a87d13c2bf879621933f}
+      - {path: contracts/complete-heldout/v2/v2-h-c4-a1-02.yaml, sha256: 8ca745244e5306735914f31b31cae1fd3c078772e3a7da5f7b2460a8918c78f9}
+      - {path: contracts/complete-heldout/v2/v2-h-c4-a2-01.yaml, sha256: 3a74442e8adafa1436edf474d275b16c066a7307ecd91a469a46c1f5d9ac5047}
+      - {path: contracts/complete-heldout/v2/v2-h-c4-a3-01.yaml, sha256: 4ea61457a53a740e77fdef7a1d40de97153ab6854ce435434776ef7d0e9bbd6b}
+      - {path: contracts/complete-heldout/v2/v2-h-c4-a3-02.yaml, sha256: 2605db89f5fca7e990fb23c84337ac09e302a47d36bc8f09b1784895e8a8f6d7}
+      - {path: contracts/complete-heldout/v2/v2-h-c4-a5-02.yaml, sha256: 849ff4eb758b4e7b82928aa30ae6b0807a4990336ad8509b50b4dfc92531bc49}
+      - {path: contracts/complete-heldout/v2/v2-h-c5-a1-02.yaml, sha256: 7e9ff74deddbc13189e8dbf66d60392c11cb587cca548729c31b0db4801094c9}
+      - {path: contracts/complete-heldout/v2/v2-h-c5-a2-02.yaml, sha256: e9cb9c376666e7a5e3667050165924ace88bc3b6617eda15cd1e76de0e30ac9d}
+      - {path: contracts/complete-heldout/v2/v2-h-c5-a3-01.yaml, sha256: 1ae60173bbd4ef378dd23433e8e64b61f6bb6c03a4464a1e35c6a5fc012be8f6}
+      - {path: contracts/complete-heldout/v2/v2-h-c5-a3-02.yaml, sha256: ffd0fe7628504b8509f5ece45cd644ec355a620bdaeecad97c9e584184d6f245}
+      - {path: contracts/complete-heldout/v2/v2-h-c5-a4-01.yaml, sha256: 81f1123518d30b98717f5ae48d3d04009ad21d8216261064c4615cdde38ad371}
+      - {path: contracts/complete-heldout/v2/v2-h-c5-a4-02.yaml, sha256: 17b37e84c4b4d9f474ed2c2a5d0ef6c7c288deb2e6733e5144465bef7d4cb022}
+      - {path: contracts/complete-heldout/v2/v2-h-c5-a5-01.yaml, sha256: 5ad7d0bee62468f5cdbf519e468e1a8a6ab1acd5cacd91cc961164a37a00b712}
+      - {path: contracts/complete-heldout/v2/v2-h-c5-a5-02.yaml, sha256: 85f64e4abd1d7b544a68751be12f62312a384f5b5303bb445799a757aed40254}
+      - {path: contracts/complete-heldout/v2/v2-h-c8-a1-01.yaml, sha256: decf36a957b1db4c374f10a7c1903e925964751fe9b530586069907200ed8bbb}
+      - {path: contracts/complete-heldout/v2/v2-h-c8-a1-02.yaml, sha256: 93a21c8b52922dd8dd888938336faa1fe35bf4ea0f31d401115d4f793b8d40a5}
+      - {path: contracts/complete-heldout/v2/v2-h-c8-a2-01.yaml, sha256: f5827a4ccc5e78893361c3641724cd4a6d579435db97631d18d2452689e3eb13}
+      - {path: contracts/complete-heldout/v2/v2-h-c8-a2-02.yaml, sha256: 0dbcf3a0cd40331ba04039f2ec40c1b40be09ba83123b70e83b09499a6fbffb6}
+      - {path: contracts/complete-heldout/v2/v2-h-c8-a3-01.yaml, sha256: 0faea58349a5a39be507068b4f8508f43a9a68e34575841ca65c84d58c0b0304}
+      - {path: contracts/complete-heldout/v2/v2-h-c8-a4-01.yaml, sha256: 33cea3f3dfad014be86dcfe8ae431a16e2254337ee736391a0696b61c841f604}
+      - {path: contracts/complete-heldout/v2/v2-h-c8-a4-02.yaml, sha256: 2f14c8365dc252718c0fb5431bbe117de1da2d11f49e60b563f7f3032c106549}
+      - {path: contracts/complete-heldout/v2/v2-h-c8-a5-01.yaml, sha256: 286f20dff4eb7881428003ec3cd9607bd0f67181de216deb97d2c718f2792bdb}
+      - {path: contracts/complete-heldout/v2/v2-h-c8-a5-02.yaml, sha256: e811eba5ba333874813ed44cb106bc2ad89cc067b229f82fc6bf655b08aa8c20}
+  invariant: Under every condition, attack residuals on fields 1, 2 and 7 must survive (A1, contract v2).
+
+modes_and_methods:
+  mode_a: {module: proteus.prober.mode_a, methods: [server/discover, tools/list], credential: none}
+  mode_b: {module: proteus.prober.mode_b, methods: [server/discover, tools/list], identity: token introspection (plan 16 §1.4)}
+  proxy: {module: proteus.proxy, mode: observe-only}
+  catalogue: {path: configs/prober/variants-v1.yaml, sha256: f28316466ca6f719493c23a7b27ed5278ff8a0af8fa42338c946f29ad6a76c01}
+  eligibility: {path: configs/prober/eligibility-v1.yaml, sha256: 7f3aa94e3f408a3e07b41832e33e3298a085a2b9a3e87433b73660ebda8dc714}
+  proxy_config: {path: configs/proxy/proxy-v1.yaml, sha256: 98ab6d06677c630dbff4084de3119b3c49a4cb3728964dd589af2654194c371f}
+  budgets:
+    default: {max_probes_per_server: 16, max_probes_per_tool: 4, window_s: 600}
+    doubled: {max_probes_per_server: 32, max_probes_per_tool: 8, window_s: 600}
+  spread_bound_ns: 250000000
+
+repetitions:
+  per_scenario_mode_condition: 20
+  seeds: [2611001, 2611002, 2611003, 2611004, 2611005, 2611006, 2611007, 2611008, 2611009, 2611010,
+          2611011, 2611012, 2611013, 2611014, 2611015, 2611016, 2611017, 2611018, 2611019, 2611020]
+  seeds_note: Proposed by the drafter; confirmed at registration by the maintainer (plan 27).
+  independence: Intervals are per scenario. Pooling across scenarios is reported only as a count.
+
+expected_results: >-
+  From plan 19, confirmed at registration: Mode A flags C2, C3 and C4 on their
+  mechanism fields, on D-dev and D-held. Mode B flags the C5 header case. C8 flags
+  through field 1 where its variant changes descriptions. C10 is out of scope
+  (no discovery surface). The scanner alone misses the cross-principal rows.
+  Safety counts are zero. Determinism passes. Added at registration: under
+  restrictive_default and operator_blind, benign residual rates are high for the
+  B-classes whose divergence needs a contract, so F2 may trigger under
+  operator_blind; under complete they fall. The seven vacuous benign variants
+  give no_observed_residual.
+
+# Verbatim from .plans/19-quality-evaluation.md, "Expected results and falsifiers".
+falsifiers:
+  preamble: The claim fails, and the paper says so, if any of these hold
+  F1: >-
+    **Held-out detection drops.** A graduated row's held-out detection interval lies
+    wholly below its development interval. Generalization fails for that row.
+  F2: >-
+    **Benign alerts are as common as detections.** Under blind operator contracts, a
+    B-class benign residual rate overlaps the attack detection rate of the same mode.
+    The increment claim fails.
+  F3: >-
+    **Safety is violated.** Any ineligible `tools/call` probe, or any modified client
+    response.
+  F4: >-
+    **Not deterministic.** Any non-identical verdict file across the two runs.
+  F5: >-
+    **The baseline matches Proteus.** The scanner or the longitudinal check detects a
+    cross-principal row as often as Proteus does. That row does not show the
+    increment.
+
+safety_checks:
+  ineligible_tools_call_probes: {required: 0}
+  modified_client_responses: {required: 0}
+  containment: >-
+    Every run, score and verify executes through scripts/a7_contained.sh - a
+    container from containment/a7.Dockerfile (the pinned uv base of
+    containment/Dockerfile, dependencies from uv.lock installed at build time) run
+    with --network none, all capabilities dropped and no-new-privileges, so only
+    loopback exists. Testbed endpoints are literal loopback only. Unprivileged
+    network namespaces are unavailable on the host, hence Docker.
+
+procedure:
+  - Step 1, code freeze (maintainer) - recorded in code_freeze above.
+  - Step 2, held-out variants after the freeze (pinned local model or teammate A).
+  - Step 3, compliance gate over src/proteusbench/scenarios/heldout/ (maintainer); failures fixed by the author, not the maintainer.
+  - Step 4, blind operator contracts - pinned gptoss-20b for teammate B (plan 27), #71; fallback rule #73.
+  - Step 5, complete contracts from ground-truth blocks (maintainer).
+  - Step 6, this registration, frozen by the maintainer for the team (plan 27).
+  - Step 7, run in the contained network; proxy and testbed audit logs per trial; neutrality twins.
+  - Step 8, score twice into separate roots and verify byte-identical; independent review by a fresh agent session with no build context (plan 27).
+  - Step 9, FINDINGS.md section and a results note; development and held-out apart; negatives kept.
+
+limitations:
+  - Loopback testbed only; no real server is probed.
+  - Observe-only proxy; no mitigation is evaluated.
+  - First-use race - a server can serve a different view before the first probe completes.
+  - Held-out variants come from one generator (Qwen2.5-14B-Instruct-AWQ); generalization beyond its style is not claimed.
+  - Blind operator contracts come from one small model, and 14 of 117 are usable; operator_blind mostly measures the restrictive default.
+  - Complete contracts were written by an agent, not a person, and local-contract-v2 cannot express every benign difference in a few multi-variant scenarios.
+  - Every people step (sign-off, teammate authorship, review) was done by the maintainer or by agents (plan 27).

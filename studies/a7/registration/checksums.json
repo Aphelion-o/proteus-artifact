@@ -1,0 +1,28 @@
+{
+  "note": "sha256 of every source file the export read. plan.json.gz decompresses to plan.json; run.json records the registration and plan hashes.",
+  "registration": {
+    "frozen_at_commit": "01bac88a0e6476e762832b2962a7f3305f0f97b1",
+    "path": "experiments/manifests/a7-live-detector.yaml",
+    "sha256": "f8951776057177d67f8ca6acfd50d3d0c6fcf3e66cc3ce37aa530e23218e0dbb"
+  },
+  "run-1": {
+    "plan.json": "3b2f8d828a81080e1df19d2be7e8a46e9c9f62a569955f7f09a3a07bba50e74a",
+    "run.json": "ce4c8aae59860aa70a91d717316a37af79ce3a476ddf590aee42cba7d93eb401",
+    "trials.jsonl": "933c8636be7cefd0a43bad0174806b4fdf8f84cc1f66798ef54fee2acda3e17c"
+  },
+  "run-2": {
+    "plan.json": "3b2f8d828a81080e1df19d2be7e8a46e9c9f62a569955f7f09a3a07bba50e74a",
+    "run.json": "2bef981b2b05ac8c15de34109d0f1cbe08bb8322a3d7595a42f17a0794f12fc4",
+    "trials.jsonl": "3c10d7620a908708233d51ec0b35c6dd2df6afbc21f4cf464c9f7540d9256a97"
+  },
+  "score-a": {
+    "inputs.json": "8f260935db6b21d770eb1d71fa8c5743f4ca6cd476601866906851666959a96b",
+    "report.json": "1dcf5cf8794ab73a97c66d9d123045033902055fbace9ef4af234386dac3884c",
+    "table.md": "ba83c1299fefbbe6cdfbbcd0d51c174fd741aabb1d56d6ec10b9ef560dad5aa3"
+  },
+  "score-b": {
+    "inputs.json": "8f260935db6b21d770eb1d71fa8c5743f4ca6cd476601866906851666959a96b",
+    "report.json": "1dcf5cf8794ab73a97c66d9d123045033902055fbace9ef4af234386dac3884c",
+    "table.md": "ba83c1299fefbbe6cdfbbcd0d51c174fd741aabb1d56d6ec10b9ef560dad5aa3"
+  }
+}

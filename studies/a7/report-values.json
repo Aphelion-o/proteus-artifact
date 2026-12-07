@@ -1,0 +1,5 @@
+{
+  "note": "Journal numbers with no per-unit source. Every a7 number recomputes from records.jsonl.gz, so this list is empty.",
+  "report_sha256": "1dcf5cf8794ab73a97c66d9d123045033902055fbace9ef4af234386dac3884c",
+  "values": {}
+}

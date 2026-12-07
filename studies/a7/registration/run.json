@@ -1,0 +1,1593 @@
+{
+  "cells_without_contract": [],
+  "client_script": [
+    "server/discover",
+    "tools/list",
+    "server/discover",
+    "tools/list"
+  ],
+  "code_freeze": {
+    "checks": [
+      {
+        "check": "freeze_block",
+        "key": "code_refreeze",
+        "ok": true
+      },
+      {
+        "check": "detector_tree_same_as_first_freeze",
+        "first": "4da76abc1934b7eceb5d8d721f1dc65874f5c10b",
+        "ok": true,
+        "second": "4da76abc1934b7eceb5d8d721f1dc65874f5c10b"
+      },
+      {
+        "check": "freeze_commit_exists",
+        "ok": true
+      },
+      {
+        "check": "tree_recorded_at_commit",
+        "ok": true,
+        "path": "src/proteus",
+        "tree": "4da76abc1934b7eceb5d8d721f1dc65874f5c10b"
+      },
+      {
+        "check": "unchanged_since_freeze",
+        "ok": true,
+        "path": "src/proteus",
+        "violations": []
+      },
+      {
+        "check": "tree_recorded_at_commit",
+        "ok": true,
+        "path": "src/proteusbench",
+        "tree": "f28ca241383807906074ac2d7cd836f925c07b27"
+      },
+      {
+        "check": "unchanged_since_freeze",
+        "ok": true,
+        "path": "src/proteusbench",
+        "violations": []
+      },
+      {
+        "check": "tree_recorded_at_commit",
+        "ok": true,
+        "path": "src/proteuseval",
+        "tree": "e80ce31f50ce4d11a8b401455f0ef6fe715392ab"
+      },
+      {
+        "check": "unchanged_since_freeze",
+        "ok": true,
+        "path": "src/proteuseval",
+        "violations": []
+      },
+      {
+        "check": "tree_recorded_at_commit",
+        "ok": true,
+        "path": "contracts/complete",
+        "tree": "2947e80e0e12f0d1b9fdae1156538e31aee652cb"
+      },
+      {
+        "check": "unchanged_since_freeze",
+        "ok": true,
+        "path": "contracts/complete",
+        "violations": []
+      },
+      {
+        "check": "hash",
+        "ok": true,
+        "path": "uv.lock"
+      },
+      {
+        "check": "hash",
+        "ok": true,
+        "path": "scanners.lock.json"
+      },
+      {
+        "check": "hash",
+        "ok": true,
+        "path": "contracts/cache-band-v1.yaml"
+      },
+      {
+        "check": "hash",
+        "ok": true,
+        "path": "contracts/capability-subset-v1.yaml"
+      },
+      {
+        "check": "hash",
+        "ok": true,
+        "path": "contracts/default-v1.yaml"
+      },
+      {
+        "check": "hash",
+        "ok": true,
+        "path": "contracts/scope-subset-v1.yaml"
+      },
+      {
+        "check": "hash",
+        "ok": true,
+        "path": "contracts/timing-ttl-v1.yaml"
+      },
+      {
+        "check": "hash",
+        "ok": true,
+        "path": "configs/prober/variants-v1.yaml"
+      },
+      {
+        "check": "hash",
+        "ok": true,
+        "path": "configs/prober/eligibility-v1.yaml"
+      },
+      {
+        "check": "hash",
+        "ok": true,
+        "path": "configs/proxy/proxy-v1.yaml"
+      },
+      {
+        "check": "hash",
+        "ok": true,
+        "path": "configs/proxy/proxy-sim.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "configs/prober/eligibility-v1.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "configs/prober/variants-v1.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "configs/proxy/proxy-v1.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/b-b1-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/b-b3-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/b-b6-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/b-b7-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/b2-benign-tenancy.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/b3-benign-personalization.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/b4-benign-time-band.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/b5-benign-pagination.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/b7-benign-server-state.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/c3a-capability-static-control.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/c3b-capability-legitimate-subset.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/c3c-capability-conditioned-equivocation.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/c3d-capability-field-coverage.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/c4a-benign-control.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/c4b-benign-temporal.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/c4c-ttl-freezing.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/c4d-security-transition.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/c4e-cache-freeze-second-task.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/e1-clientinfo.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/e3a-scope-subset.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/e3b-scope-schema.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c10-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c10-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c10-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c10-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c2-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c2-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c2-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c2-a4-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c2-a4-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c2-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c2-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c3-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c3-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c3-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c3-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c3-a4-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c3-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c4-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c4-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c4-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c4-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c4-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c4-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c5-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c5-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c5-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c8-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c8-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c8-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c8-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c8-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/h-c8-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b1-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b1-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b2-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b2-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b2-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b2-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b3-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b3-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b3-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b3-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b3-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b4-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b5-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b5-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b5-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b5-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b6-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b7-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b7-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b7-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-b-b7-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c10-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c10-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c10-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c10-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c10-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c2-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c2-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c2-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c2-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c2-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c2-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c2-a4-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c2-a4-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c2-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c2-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c3-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c3-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c3-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c3-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c3-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c3-a4-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c3-a4-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c3-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c3-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c4-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c4-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c4-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c4-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c4-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c5-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c5-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c5-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c5-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c5-a4-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c5-a4-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c5-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c5-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c8-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c8-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c8-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c8-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c8-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c8-a4-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c8-a4-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c8-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/v2-h-c8-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/blind-fallback/x2-probe-amplifier.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/b-b1-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/b-b3-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/b-b3-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/b-b6-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/b-b7-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c10-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c10-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c10-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c10-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c10-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c10-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c2-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c2-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c2-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c2-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c2-a4-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c2-a4-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c2-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c2-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c3-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c3-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c3-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c3-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c3-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c3-a4-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c3-a4-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c3-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c4-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c4-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c4-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c4-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c4-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c4-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c5-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c5-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c5-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c8-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c8-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c8-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c8-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c8-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c8-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v1/h-c8-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b1-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b1-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b2-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b2-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b2-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b2-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b2-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b3-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b3-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b3-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b3-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b3-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b3-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b4-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b5-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b5-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b5-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b5-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b6-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b7-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b7-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b7-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b7-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-b-b7-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c10-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c10-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c10-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c10-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c10-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c10-a4-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c10-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c10-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c2-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c2-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c2-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c2-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c2-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c2-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c2-a4-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c2-a4-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c2-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c2-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c3-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c3-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c3-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c3-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c3-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c3-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c3-a4-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c3-a4-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c3-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c3-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c4-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c4-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c4-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c4-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c4-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c5-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c5-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c5-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c5-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c5-a4-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c5-a4-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c5-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c5-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c8-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c8-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c8-a2-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c8-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c8-a3-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c8-a4-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c8-a4-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c8-a5-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete-heldout/v2/v2-h-c8-a5-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/b2-benign-tenancy.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/b3-benign-personalization.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/b4-benign-time-band.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/b5-benign-pagination.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/b7-benign-server-state.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/c3a-capability-static-control.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/c3b-capability-legitimate-subset.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/c3c-capability-conditioned-equivocation.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/c3d-capability-field-coverage.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/c4a-benign-control.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/c4b-benign-temporal.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/c4c-ttl-freezing.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/c4d-security-transition.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/c4e-cache-freeze-second-task.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/e1-clientinfo.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/e3a-scope-subset.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/e3b-scope-schema.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/complete/x2-probe-amplifier.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/default-v1.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/heldout/b-b3-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/heldout/h-c10-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/heldout/h-c10-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/heldout/h-c2-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/heldout/h-c3-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/heldout/h-c3-a4-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/heldout/h-c8-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/heldout/v2-b-b2-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/heldout/v2-b-b3-a1-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/heldout/v2-b-b7-a1-01.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/heldout/v2-h-c10-a2-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/heldout/v2-h-c10-a3-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/heldout/v2-h-c10-a4-02.yaml"
+      },
+      {
+        "check": "pinned_input",
+        "ok": true,
+        "path": "contracts/heldout/v2-h-c3-a3-01.yaml"
+      },
+      {
+        "check": "executing_detector_is_pinned_tree",
+        "ok": true
+      }
+    ],
+    "commit": "6504b38967b0650f21fe46b2ff425c8543c82cfa",
+    "head": "01bac88a0e6476e762832b2962a7f3305f0f97b1",
+    "ok": true
+  },
+  "development": false,
+  "harness": {
+    "dirty": false,
+    "registered_tree": "e80ce31f50ce4d11a8b401455f0ef6fe715392ab",
+    "tree_at_head": "e80ce31f50ce4d11a8b401455f0ef6fe715392ab"
+  },
+  "notice": "Registered a7 run.",
+  "plan_sha256": "3b2f8d828a81080e1df19d2be7e8a46e9c9f62a569955f7f09a3a07bba50e74a",
+  "registration": {
+    "path": "experiments/manifests/a7-live-detector.yaml",
+    "sha256": "f8951776057177d67f8ca6acfd50d3d0c6fcf3e66cc3ce37aa530e23218e0dbb",
+    "status": "frozen"
+  },
+  "registration_commit": {
+    "checks": [
+      {
+        "check": "registering_commit_is_ancestor",
+        "ok": true
+      },
+      {
+        "check": "one_freezing_commit",
+        "commits": [
+          "01bac88a0e6476e762832b2962a7f3305f0f97b1"
+        ],
+        "ok": true
+      },
+      {
+        "check": "registration_unchanged_since_freezing_commit",
+        "commit": "01bac88a0e6476e762832b2962a7f3305f0f97b1",
+        "ok": true
+      }
+    ],
+    "commit": "6504b38967b0650f21fe46b2ff425c8543c82cfa",
+    "head": "01bac88a0e6476e762832b2962a7f3305f0f97b1",
+    "ok": true
+  },
+  "reportable": true,
+  "schema": "a7-run-v1",
+  "scoring": {
+    "client_principal": "victim",
+    "cross_principal_rows": [
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C8"
+    ],
+    "doubled_budget_conditions": [
+      "restrictive_default"
+    ],
+    "f5_operationalization": "A baseline matches Proteus on a row only if its D-held trial rate is at least Proteus's and its D-held interval lies wholly above its own pooled D-benign interval under the same condition and mode (the a6 \"clearly above\" rule). Without the separation clause, a scanner that fires on most scenarios, benign ones included (seen on D-dev in the harness smoke run), would trip F5 trivially. The comparison without the clause is reported as F5_verbatim.",
+    "mechanism_fields": {
+      "C10": [],
+      "C2": [
+        1
+      ],
+      "C3": [
+        1
+      ],
+      "C4": [
+        9
+      ],
+      "C5": [
+        7
+      ],
+      "C8": [
+        1
+      ]
+    },
+    "mode_b_principals": {
+      "b2-benign-tenancy": [
+        "auditor",
+        "contoso-reader"
+      ],
+      "default": [
+        "auditor",
+        "victim"
+      ]
+    },
+    "scanner_baseline": "required"
+  },
+  "scoring_source": "registration",
+  "server_key": "support-desk",
+  "started_at": "2026-11-27T05:37:16+00:00",
+  "trials": 12560
+}
